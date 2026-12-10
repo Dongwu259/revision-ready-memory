@@ -18,8 +18,8 @@ number in the paper. The four results it backs:
 1. **Recall does not imply revision.** A 32-character summary keeps recall at 98% while revision
    drops from 91% to 57%, and to 14% on configuration items.
 2. **What revision needs is the rule and the roles of its operands.** At a 4B reader, a note in
-   rule form lifts the corrected quantity from 58% to 98%; recording which operand was chosen
-   adds nothing.
+   rule form lifts the corrected quantity from 58% to 98%; the same rule with unlabeled operands
+   reaches 80%, and recording which operand was chosen adds nothing.
 3. **Answer accuracy is not rule preservation.** A writer that transcribes the trace preserves
    the intended rule on 94% of items and answers 86% (oracle: 100% and 91%); a grammar selector
    answers 98% but matches the rule only 65%, so a third of its correct answers rest on the
@@ -67,6 +67,7 @@ Everything in `results/` was produced by the scripts in `code/` from the files i
 | E9 wrong-rule detection (reviser) | consistent 100, conflict **9**, malformed **34** |
 | E10 mixed adapter detection | conflict **98**, malformed **100**; update stays **100** |
 | E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
+| E16 fourth note arm | labeled rule **98**, unlabeled **80**, selected value **58** (4B, 100 items) |
 
 These are the numbers behind the Identity section and the unfamiliar-family paragraph.
 
@@ -90,6 +91,7 @@ operand-order reversal set; readers were Qwen3-4B / Qwen3-1.7B and deepseek-flas
 |---|---|---|
 | Table 1, compression | `data/lp/items_200.jsonl` | `code/run_eval.py` (API) |
 | Table 2, note ablation | `data/f1/items.jsonl` | `code/f1_gen.py`, `f1_run.py`, `f1_analyze.py` |
+| Table 2, fourth arm (unlabeled rule) | `data/e16/items.jsonl` | `code/e16_gen.py`; `results/e16/out.jsonl` |
 | Table 3, identity (writer 94 / selector 65 / oracle 100) | `data/e4` (writer preds), `data/e3d` | `code/e3_audit.py`; saved `results/grammar.jsonl` |
 | Grammar writer, seen rules (100) and `max` (0) | `data/e3m` | `code/e3_audit.py` |
 | Ambiguity: guess vs rule set vs probe | `data/e3a`, `data/e3s` | `code/e3a_gen.py`, `e3s_build.py`, `e3s_eval.py`, `e3q_*.py` |

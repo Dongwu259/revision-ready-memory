@@ -137,3 +137,13 @@ for f in ("A","B","C","D"):
     rows=[json.loads(l) for l in open(f"results/e15/read4b_{f}.jsonl", encoding="utf-8")]
     print(f, round(100*sum(r["ok"] for r in rows)/len(rows)))
 PY2
+
+echo "[17] E16 fourth note arm (expect min 98, nolabel 80, pad 58)"
+python3 - <<'PY2'
+import json
+rows=[json.loads(l) for l in open("results/e16/out.jsonl", encoding="utf-8")]
+for cond in ("min","nolabel","pad"):
+    rs=[r for r in rows if r["condition"]==cond]
+    ok=sum(r["hotel_ok"] for r in rs)
+    print(cond, ok, "/", len(rs), "stale", sum(r["stale"] for r in rs))
+PY2
