@@ -29,7 +29,7 @@ number in the paper. The four results it backs:
 ## Quick start
 
 ```bash
-git clone https://github.com/<your-user>/revision-ready-memory.git
+git clone https://github.com/Dongwu259/revision-ready-memory.git
 cd revision-ready-memory
 bash run/reproduce.sh
 ```

@@ -11,7 +11,7 @@ authors:
 year: 2026
 version: 1.0.0
 license: MIT
-repository-code: "https://github.com/REPLACE-WITH-USER/revision-ready-memory"
+repository-code: "https://github.com/Dongwu259/revision-ready-memory"
 keywords:
   - memory
   - reasoning traces
