@@ -1,0 +1,153 @@
+# Revision-Ready Memory
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
+
+Artifact for the paper
+
+> **Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed**
+> Dongwu Qian · 2026
+
+<!-- TODO: add the arXiv link here once the preprint is announced. -->
+
+A memory of a model's own reasoning is usually compressed to a budget and scored on recall.
+This repository contains the benchmark, the frozen model outputs, and the scripts behind every
+number in the paper. The four results it backs:
+
+1. **Recall does not imply revision.** A 32-character summary keeps recall at 98% while revision
+   drops from 91% to 57%, and to 14% on configuration items.
+2. **What revision needs is the rule and the roles of its operands.** At a 4B reader, a note in
+   rule form lifts the corrected quantity from 58% to 98%; recording which operand was chosen
+   adds nothing.
+3. **Answer accuracy is not rule preservation.** A writer that transcribes the trace preserves
+   the intended rule on 94% of items and answers 86% (oracle: 100% and 91%); a grammar selector
+   answers 98% but matches the rule only 65%, so a third of its correct answers rest on the
+   wrong rule.
+4. **Ambiguity has to be represented, not guessed.** A rule set plus one verified question
+   recovers the true rule on 100% of constructed ambiguous items, against 36% for guessing.
+
+## Quick start
+
+```bash
+git clone https://github.com/<your-user>/revision-ready-memory.git
+cd revision-ready-memory
+bash run/reproduce.sh
+```
+
+Runs in seconds. Needs only Python 3.11 — no GPU, no API key, no network.
+
+## Repository layout
+
+```
+code/       generators, writer/reader harnesses, evaluators, training script
+data/       items, writer predictions, summaries needed to rerun
+results/    saved outputs behind the tables (frozen; read-only)
+            results/e8/ holds the learned-reviser runs (base vs tuned, hard cascade, rollout)
+run/        reproduce.sh — fast checks that need no GPU and no API key
+```
+
+Everything in `results/` was produced by the scripts in `code/` from the files in `data/`.
+
+## What reproduces in seconds
+
+`bash run/reproduce.sh` prints, in order:
+
+| Check | Expected |
+|---|---|
+| Rule-identity audit on the grammar selector | identity **65** overall (min 100, cap 3, actual 91) |
+| Grammar-trained writer, rules it has seen | identity **100** on all three |
+| Grammar-trained writer, held-out operator `max` | identity **0** (parseable 22) |
+| Paired-dependency scorer self-check + saved ledgers | **PASS**, pairs **68/100** |
+| Ambiguity: rule-set writer on ambiguous items | 150/150 two-member sets |
+| E8 data self-check | 0 problems (3,309 training ledgers) |
+| E8 reviser vs untuned, id / chain / ood | tuned **100/100/95**, base **38/46/34** |
+| E8 five-step hard cascade (tuned) | **100** at every step |
+| E8 true rollout, chains fully exact | tuned **89/90**, base **17/90** |
+| E9 wrong-rule detection (reviser) | consistent 100, conflict **9**, malformed **34** |
+| E10 mixed adapter detection | conflict **98**, malformed **100**; update stays **100** |
+| E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
+
+These are the numbers behind the Identity section and the unfamiliar-family paragraph.
+
+## What needs a GPU or an API key
+
+| Step | Needs | Command sketch |
+|---|---|---|
+| Writer training (LoRA, Qwen3-4B) | GPU | `python3 code/sft_single.py --model <Qwen3-4B> --data data/e3m/train.jsonl --out <ckpt> --epochs 2` |
+| Writer prediction | GPU | `python3 code/e2_predict2.py --model <Qwen3-4B> --adapter <ckpt> --data <items> --out <preds>` |
+| Local reader (4B) runs | GPU | `python3 code/e3d_read.py --items ... --pred ... --memory learned --backend local` |
+| True rollout cascade | GPU | `python3 code/e8_rollout.py --data data/e8/test_hard.jsonl --adapter <ckpt> --out results/e8/rollout_tuned.jsonl` |
+| Flash steps (summaries, grammar selection, probing) | `DEEPSEEK_API_KEY` | export the key; `code/run_interrupt.py` is a thin env-var shim |
+| Compression curve (Table 1) | API | `python3 code/run_eval.py --items data/lp/items_200.jsonl ...` |
+
+Training used LoRA (r=8) for two epochs on templated items with held-out wordings and an
+operand-order reversal set; readers were Qwen3-4B / Qwen3-1.7B and deepseek-flash.
+
+## Mapping from the paper to files
+
+| Paper item | Data | Script / saved result |
+|---|---|---|
+| Table 1, compression | `data/lp/items_200.jsonl` | `code/run_eval.py` (API) |
+| Table 2, note ablation | `data/f1/items.jsonl` | `code/f1_gen.py`, `f1_run.py`, `f1_analyze.py` |
+| Table 3, identity (writer 94 / selector 65 / oracle 100) | `data/e4` (writer preds), `data/e3d` | `code/e3_audit.py`; saved `results/grammar.jsonl` |
+| Grammar writer, seen rules (100) and `max` (0) | `data/e3m` | `code/e3_audit.py` |
+| Ambiguity: guess vs rule set vs probe | `data/e3a`, `data/e3s` | `code/e3a_gen.py`, `e3s_build.py`, `e3s_eval.py`, `e3q_*.py` |
+| Unfamiliar families (E5/E6) | `data/e5`, `data/e6` | `code/e5_gen.py`, `e6_gen.py`, `e6_down.py` |
+| Paired dependency (E7) | `data/e7/test.jsonl`, `data/e7/pred.jsonl` | `code/e7_rescore.py`, `e7_check.py` |
+| Learned reviser (E8): single/cascade/OOD/rollout | `data/e8/` | `code/e8_gen.py`, `e8_check.py`, `e8_eval.py`, `e8_rollout.py`; `results/e8/` |
+| Wrong-rule robustness (E9) | `data/e9/test.jsonl` | `code/e9_gen.py`, `e9_run.py`; `results/e9/out.jsonl` |
+| Mixed update+verify adapter (E10) | `data/e10/train.jsonl` | `code/sft_single.py`; `results/e10/pred_id.jsonl`, `results/e9/out_e10.jsonl` |
+| Conditional refuse/update (E11) | `data/e11/train.jsonl` | `code/e11_build.py`, `e11_eval.py`; `results/e11/pred_e9.jsonl` |
+| Natural-trace pilot (E12, n=219) | `data/e12/items200.jsonl` | `code/e12_build.py`, `e12_run.py`, `e12_run4b.py`; `results/e12/read*.jsonl` |
+| Long-horizon retention (E13) | `data/e13/long.jsonl` | `code/e13_gen.py`, `e13_run.py`; `results/e13/` |
+| Observation-based rule induction (E14) | `data/e14/items*.jsonl` | `code/e14_gen.py`, `e14_eval.py`, `e14_select.py`; `results/e14/` |
+| Notation gradient (E15) | `data/e15/test.jsonl`, `pred_4b.jsonl` | `code/e15c_run.py`; `results/e15/` |
+| Writer / renderer / repair matrices | `data/e2` | `code/e2_predict2.py`, `e2_rulecheck.py`, `e2_repair` (research repo) |
+
+## Data format
+
+Each item is one JSON line with `prompt` (the trace and the schema instruction), `response`
+(the target ledger, `<END>`-terminated), `case` (ground-truth values, rule, and the correction
+used later), and, where relevant, `split`. Writer predictions are JSON lines with `values`
+(one string per field) or `raw` (free-form ledger). Reader outputs carry `rule`, `ok`, and
+optionally `copy`.
+
+All items are synthetic; no human subjects, no personal data.
+
+## Caveats
+
+- The "user" in the probing experiments is simulated by flash from the hidden rule; the probe
+  menu is filtered to be discriminative by construction (see Section 7 of the paper).
+- Main results use one seed; three-seed checks are on a 100-item subset.
+- The rule families are synthetic and templated; schemas are fixed per family.
+- Model weights and LoRA adapters are not included. Train them with the commands above.
+- On a 219-item GSM8K pilot, a ledger did not beat raw solution text for correction
+  recomputation (flash 52/51/52, 4B 6/8/10), and with the question hidden it was worse
+  (flash 40/26/23, 4B 5/6/6); the synthetic advantage is a controlled-setting result.
+- Retention: a 20-step ledger sequence is stable at 100% without pruning, but post-hoc pruning
+  (dropping rules/values or old premises at step 10) drops revision to 0-11%.
+- The E8 test split shares 137/346 prompts with training (small value space); on the 209
+  non-overlapping prompts, update accuracy is 100/209, and the E11 refusal set has no overlap.
+- E9 shows the reviser is not a verifier: it flags only 9% of rule-value conflicts and 34% of
+  malformed rules.
+- The E8 "hard" split uses gold chains; the separate rollout experiment feeds each step the
+  model's own output, which is the error-accumulation test reported in the paper.
+
+## License
+
+Code: MIT (see `LICENSE`). Data and saved outputs: CC BY 4.0 (see `LICENSE-DATA`).
+
+## Citation
+
+If you use this artifact, please cite the paper:
+
+```bibtex
+@misc{qian2026revision,
+  author = {Qian, Dongwu},
+  title  = {Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed},
+  year   = {2026},
+  note   = {Preprint}
+}
+```
+
+A machine-readable record is in `CITATION.cff`.

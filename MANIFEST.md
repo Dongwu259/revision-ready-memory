@@ -1,0 +1,44 @@
+# Manifest
+
+## code/ (scripts)
+Generators: `e3_gen.py`, `e3m_gen.py`, `e3d_gen.py`, `e3a_gen.py`, `e3s_build.py`, `e5_gen.py`, `e6_gen.py`, `e7_gen.py`, `f1_gen.py`
+Reviser: `e8_gen.py`, `e8_check.py`, `e8_predict.py`, `e8_eval.py`, `e8_rollout.py`; wrong-rule robustness: `e9_gen.py`, `e9_run.py`
+Harnesses: `e3_summarize.py`, `e3_read.py`, `e3d_read.py`, `e3q_probe.py`, `e3q_gen.py`, `e3q_menu.py`, `e3q_local.py`, `e5_down.py`, `e6_down.py`, `e7_run.py`, `e2_predict2.py`, `run_eval.py`
+Evaluators: `e3_audit.py`, `e3m_eval.py`, `e3s_eval.py`, `e5_eval.py`, `e7_rescore.py`, `e7_check.py`, `e2_rulecheck.py`, `f1_analyze.py`, `analyze.py`
+Support: `lp_local.py` (batched local reader), `sft_single.py` (LoRA training), `run_interrupt.py` (API-key shim)
+
+## data/
+- `lp/items_200.jsonl` — Latent Premise items (200, four domains)
+- `f1/items.jsonl` — paired note-format ablation items (100)
+- `e2/test_heldout.jsonl`, `e2/test_reversed.jsonl`, `e2/pred_1.7b_heldout.jsonl`, `e2c/dev.jsonl` — writer/renderer matrices
+- `e3/`, `e3z/` — paired rule items (400) and zero-shot rule items (200), with summaries
+- `e3d/` — days-correction items (400), writer predictions, grammar selections
+- `e3m/` — grammar-writer training/test items and held-out-operator test
+- `e3a/`, `e3s/` — ambiguous-trace items and rule-set training/test items
+- `e5/`, `e6/` — cross-family ledger items (unseen family, name-referencing variant)
+- `e7/` — paired pricing traces (100 pairs) and frozen writer ledgers
+- `e10/` — mixed training set (3,309 update + 4,000 consistency items)
+- `e15/` — notation gradient: same 400 paired items, four note forms (symbolic / worded / rule-free / raw trace)
+- `e14/` — multi-observation rule-induction items (random and regime-balanced)
+- `e13/` — 30 twenty-step correction sequences for retention experiments
+- `e12/` — 219 GSM8K items with a changed number, three memory forms, and gold answers
+- `e11/` — conditional training set (update when consistent, refuse when not)
+- `e9/` — wrong-rule variants (consistent / rule-value conflict / malformed) over the E8 test items
+- `e8/` — learned-reviser splits: train (3,309 ledgers), dev, test_id (+ test_id_clean, the 209 prompts absent from train), test_chain, test_ood (unseen shipping), test_hard (5-step, half double-premise)
+
+## results/
+- `read4b_learned/oracle/free.jsonl`, `readflash_*.jsonl` — E3 reader runs
+- `grammar.jsonl` — E3d grammar selections (identity 65)
+- `probe.jsonl`, `probe_gen.jsonl`, `probe_menu.jsonl` — probing variants (100 / 67 / 84)
+- `pred_amb.jsonl`, `pred_unamb.jsonl` — rule-set writer outputs (150/150 sets)
+- `e5_pred_new.jsonl`, `e6_pred_new.jsonl` — cross-family writer outputs
+- `pred.jsonl` — E7 frozen ledgers (68/100 pairs)
+- `e9/out.jsonl` — e8-4b answers on the E9 variants (detection + update behaviour)
+- `e9/out_e10.jsonl`, `e10/pred_id.jsonl` — mixed adapter: detection and update regression
+- `e15/read4b_{A,B,C,D}.jsonl` — notation gradient, 4B reader
+- `e14/select.jsonl` — selector identity on the observationally ambiguous residue (49%)
+- `e13/res_*.jsonl` — retention policies (none / fold / state / premise_lru / ruleonly)
+- `e12/read200.jsonl`, `e12/read4b200.jsonl` — natural-trace pilot (n=219), question visible
+- `e12/hidden_flash.jsonl`, `e12/hidden4b.jsonl` — same pilot with the question hidden
+- `e11/pred_e9.jsonl` — conditional adapter: refusal on corrupted ledgers, updates on consistent ones
+- `e8/` — base and tuned reviser outputs on id/chain/ood/hard, plus rollout_tuned and rollout_base (true cascade)

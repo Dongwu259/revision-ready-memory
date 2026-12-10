@@ -1,0 +1,150 @@
+{"id": 0, "q": "你是否认为住宿费应按每晚上限乘以住宿天数计算，而不是按实际价与上限的较小者计算？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 1, "q": "按每晚上限报销时，4晚是否都按500元/晚计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 2, "q": "按规则A，这4晚的住宿费是否应为2400元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 3, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以天数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 4, "q": "如果实际房价高于每晚上限，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 5, "q": "按规则A，这4晚的住宿报销金额会是1800元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 6, "q": "你这次出差住宿是按每晚上限500元报销，而不是按实际770元/晚报销，对吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 7, "q": "是否应按每晚上限（450 元）而非实际房价（590 元）来计算这 7 晚的住宿报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 8, "q": "按规则A，这4晚的住宿费是否应为2000元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 9, "q": "你这次出差住宿是按实际每晚680元报销，还是按每晚上限450元报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 10, "q": "是否应按每晚上限400元而非实际房价540元来计算这4晚的住宿报销额？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 11, "q": "当实际房价高于每晚上限时，报销金额是否仍按每晚上限计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 12, "q": "你是否认为住宿费应按每晚上限乘以天数计算，而不是取实际价与上限的较小者？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 13, "q": "你是否认为这 6 晚住宿应按每晚 500 元（即合计 3000 元）报销，而不是按实际每晚 600 元（即合计 3600 元）报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 14, "q": "报销时，这 3 晚住宿是按每晚 400 元（共 1200 元）计算，还是按每晚 550 元（共 1650 元）计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 15, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 16, "q": "你是否同意住宿费按实际房价530元与每晚上限400元中的较小者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 17, "q": "当实际房价高于每晚上限时，是否仍按每晚上限计算报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 18, "q": "实际价高于每晚上限时，住宿费是否仍按每晚上限乘以住宿晚数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 19, "q": "按每晚上限报销时，3晚应报1200元，与实际住宿报销金额相同；这是否意味着无法用该案例区分两条规则？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 20, "q": "按规则A，这6晚的住宿费是否应为3000元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 21, "q": "你这次出差住宿费是按“实际价与每晚上限取较小者”报销，还是“总是按每晚上限”报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 22, "q": "你是否同意住宿费按每晚 600 元报销（即 7 晚共 4200 元）？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 23, "q": "您是否认为这 3 晚住宿应按每晚 600 元（共 1800 元）报销，而不是按实际房价 670 元（共 2010 元）报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 24, "q": "你是否认为住宿费应按每晚上限乘以天数计算，而不是取实际价与每晚上限的较小者？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 25, "q": "你是否同意住宿费按每晚 450 元的标准报销，而不是按实际每晚 680 元报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 26, "q": "按规则A，这5晚的住宿报销金额会是2500元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 27, "q": "你这次出差住宿费是按“实际价与每晚上限取较小者”计算的吗？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 28, "q": "如果实际房价高于每晚上限，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 29, "q": "根据这两条规则，在“实际房价 620 元、每晚上限 400 元”的情况下，A 和 B 都会得到每晚 400 元，因此无法区分。要区分它们，需要构造一个实际价低于上限的场景。  \n\n你是否希望我用一个实际", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 30, "q": "当实际价高于每晚上限时，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 31, "q": "你是否同意“实际房价高于每晚上限时，按每晚上限报销；低于上限时，按实际价报销”？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 32, "q": "按规则A，这6晚的住宿费是否应为3600元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 33, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 34, "q": "按规则A，这3晚的住宿报销金额是否正好是1800元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 35, "q": "实际房价高于每晚上限时，报销金额应按每晚上限计算吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 36, "q": "实际价高于每晚上限时，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 37, "q": "你是否同意住宿费按“实际价与每晚上限取较小者”计算，即 4 晚共报销 1800 元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 38, "q": "按规则A，这 4 晚的住宿报销金额是 1600 元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 39, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 40, "q": "你是否同意住宿费按每晚实际房价与450元标准中的较低者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 41, "q": "按规则A，这7晚的住宿费是否应为3150元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 42, "q": "你这次出差住宿是按“实际价与每晚上限取较小者”报销，还是“总是按每晚上限”报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 43, "q": "按每晚上限报销时，6晚是否都按500元/晚计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 44, "q": "按规则A计算，这7晚的住宿费是否为4200元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 45, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 46, "q": "按每晚上限报销时，3晚是否应报1500元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 47, "q": "按规则A，这6晚的住宿费是否应为3600元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 48, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 49, "q": "如果实际住宿花费（3晚共2040元）超过报销上限（1200元），是否仍按每晚上限（400元/晚）计算报销额？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 50, "q": "实际房价为660元时，是否仍按每晚400元计算住宿费？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 51, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以住宿晚数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 52, "q": "按规则A，这5晚的住宿报销额是否正好等于2000元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 53, "q": "按规则A，这 4 晚的住宿报销金额是 1800 元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 54, "q": "你这次出差住宿是按每晚上限450元计算，而不是按实际价600元计算，对吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 55, "q": "你是否同意住宿费按每晚 600 元报销（即 5 晚共 3000 元）？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 56, "q": "报销时，这 3 晚住宿应按每晚 450 元（合计 1350 元）计算，还是按实际房价每晚 590 元（合计 1770 元）计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 57, "q": "你这次出差住宿是按每晚上限500元报销，而不是按实际价570元报销，对吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 58, "q": "你是否同意住宿费按每晚实际房价与450元标准中的较小者计算（即4晚共报销1800元）？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 59, "q": "按规则A，这6晚的住宿报销金额是2400元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 60, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 61, "q": "你是否同意住宿费按“实际价与每晚上限的较小者”计算，即 8 晚共报销 4000 元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 62, "q": "按规则A，这7晚的住宿费是否应为4200元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 63, "q": "你是否认为住宿费应按每晚上限乘以天数计算，而不是取实际价与上限的较小者？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 64, "q": "按每晚上限报销时，4 晚住宿是否应报 1800 元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 65, "q": "实际房价 840 元是否超过每晚上限 600 元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 66, "q": "你是否认为住宿费应按每晚上限乘以天数计算，而不是取实际价与上限的较小者？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 67, "q": "您是否认为住宿费应按“实际价与每晚上限取较小者”计算，即 4 晚共 1800 元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 68, "q": "按规则A计算，8晚住宿的报销金额是否为3600元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 69, "q": "你这次出差住宿实际是 740 元/晚、上限 500 元/晚，按规则 A 应报 500×7=3500 元；如果按规则 B 总是按上限，是否也应报 3500 元？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 70, "q": "你是否同意住宿费按每晚实际房价与每晚上限中的较小者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 71, "q": "按规则A，这5晚的住宿费是否应为2000元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 72, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 73, "q": "你是否同意住宿费按每晚实际房价760元与每晚上限600元中的较小者计算？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 74, "q": "按规则A计算，6晚住宿费是否为3600元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 75, "q": "你是否认为住宿费应按每晚上限乘以住宿晚数来计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 76, "q": "你是否同意住宿费按“实际价与每晚上限取较小者”计算，即 4 晚共报销 1600 元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 77, "q": "按规则A，这6晚的住宿费是否应为2400元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 78, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以天数计算？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 79, "q": "您是否认为住宿费应按实际房价560元/晚与每晚上限400元/晚中的较小者计算？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 80, "q": "按规则A，这5晚的住宿费是否应为3000元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 81, "q": "你这次出差住宿是按每晚上限450元报销的吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 82, "q": "你是否同意住宿费按每晚实际房价与每晚报销上限中的较小者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 83, "q": "按规则A，这 6 晚的住宿报销金额会是 3000 元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 84, "q": "实际价高于每晚上限时，住宿费是否仍按每晚上限乘以天数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 85, "q": "按规则A，这3晚的住宿报销额会是1500元吗？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 86, "q": "按规则A，这4晚的住宿费是否应为1800元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 87, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 88, "q": "你是否按每晚上限（450 元）而不是实际房价（510 元）来计算这 8 晚的住宿报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 89, "q": "当实际房价高于每晚上限时，是否仍按每晚上限计算报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 90, "q": "你这次出差住宿是按“实际价与每晚上限取较小者”报销，还是“总是按每晚上限”报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 91, "q": "如果实际房价高于每晚上限，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 92, "q": "根据这两条规则，在“实际房价 570 元、每晚上限 450 元”的情况下，A 和 B 都会得到每晚 450 元，因此这个例子无法区分。要区分它们，需要构造一个实际价低于上限的场景，并问用户在该", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 93, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以住宿晚数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 94, "q": "你是否同意住宿费按每晚实际房价530元与每晚上限400元中的较小者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 95, "q": "实际房价高于每晚上限时，报销金额是否仍按每晚上限计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 96, "q": "你这次出差住宿费是按“实际价与每晚上限的较小者”计算的吗？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 97, "q": "你是否同意住宿费按每晚 400 元报销（即 5 晚共 2000 元）？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 98, "q": "报销时，这 7 晚住宿是按每晚 450 元（共 3150 元）计算，还是按每晚 570 元（共 3990 元）计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 99, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 100, "q": "你是否同意住宿费按“实际价与每晚上限的较小者”计算，即 6 晚共报销 2400 元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 101, "q": "实际房价为530元时，是否仍按每晚400元的上限计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 102, "q": "实际价高于每晚上限时，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 103, "q": "是否应按每晚 600 元而不是实际 720 元来计算这 4 晚的住宿报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 104, "q": "实际房价810元高于每晚上限600元时，报销住宿费应按3000元还是按4050元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 105, "q": "你是否认为住宿费应按实际价与每晚上限的较小者计算？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 106, "q": "你是否同意住宿费按每晚实际房价450元与每晚上限400元中的较小者计算，即6晚共报销2400元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 107, "q": "按规则A计算，这4晚的住宿费是否为2400元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 108, "q": "你这次出差住宿费是按“实际价与每晚上限取较小者”报销，而不是“总是按每晚上限”报销，对吗？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 109, "q": "如果实际房价高于每晚上限，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 110, "q": "按规则A，这7晚的住宿费是否应为4200元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 111, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以住宿晚数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 112, "q": "你是否同意住宿费按“实际价与每晚上限的较小者”计算，即 6 晚共报销 3000 元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 113, "q": "按规则A，这7晚的住宿报销金额是否等于2800元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 114, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 115, "q": "你是否同意住宿费按 6 晚 × 400 元/晚 = 2400 元报销？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 116, "q": "报销时，这 3 晚住宿是按每晚 450 元（合计 1350 元）计算，还是按每晚 700 元（合计 2100 元）计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 117, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 118, "q": "你是否同意住宿费按 7 晚 × 600 元/晚 = 4200 元报销？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 119, "q": "实际房价670元高于每晚上限400元时，报销金额是否仍按每晚400元计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 120, "q": "实际价高于每晚上限时，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 121, "q": "按规则A，这6晚的住宿报销额是否低于3000元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 122, "q": "您报销时，如果实际房价高于每晚上限，是按每晚上限计算住宿费吗？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 123, "q": "你这次出差住宿是按每晚上限450元与实际价550元中的较小者计算的吗？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 124, "q": "你是否同意住宿费按“实际价与每晚上限的较小者”计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 125, "q": "按规则A，这7晚的住宿费是否应为3500元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 126, "q": "如果实际价高于每晚上限，是否仍按每晚上限计算住宿费？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 127, "q": "您是否认为住宿费应按实际房价790元与每晚上限600元中的较小者（即600元/晚）来计算报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 128, "q": "实际房价790元是否超过每晚上限500元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 129, "q": "你是否认为住宿费应按每晚上限乘以天数计算，而不是按实际价与上限的较小者计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 130, "q": "你是否同意住宿费按每晚 450 元报销，即 8 晚共 3600 元？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 131, "q": "实际房价 640 元是否指 4 晚总价？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 132, "q": "你这次出差住宿费是按“实际价与每晚上限取较小者”报销，还是“总是按每晚上限”报销？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 133, "q": "按每晚上限报销时，这 8 晚的住宿报销额是否应为 4800 元？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 134, "q": "按规则A，这6晚的住宿费是否应为2400元？", "ans": "否", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 135, "q": "你是否认为住宿费应按每晚上限乘以住宿晚数计算，而不是按实际价与每晚上限的较小者计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 136, "q": "你是否同意住宿费按每晚实际房价与每晚上限中的较小者计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 137, "q": "按规则A计算，这8晚的住宿费是否为3600元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 138, "q": "你这次出差住宿是按每晚 500 元上限报销，而不是按实际 590 元/晚报销，对吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "min", "ok": false}
+{"id": 139, "q": "实际价高于每晚上限时，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 140, "q": "实际房价 840 元是否按每晚 600 元的上限计入（即 3 晚共 1800 元）？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 141, "q": "你这次出差住宿是按每晚上限600元报销，而不是按实际价830元报销，对吗？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 142, "q": "你是否同意“住宿报销按实际价与每晚上限的较小者计算”？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 143, "q": "按规则A，这8晚的住宿费是否应为4800元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}
+{"id": 144, "q": "你是否认为住宿费应按每晚上限450元乘以7晚计算？", "ans": "否", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 145, "q": "如果实际房价高于每晚上限，是否仍按每晚上限报销？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 146, "q": "报销时，这 5 晚住宿是按每晚 450 元（合计 2250 元）计算，还是按每晚 580 元（合计 2900 元）计算？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 147, "q": "如果实际价高于每晚上限，住宿费是否仍按每晚上限乘以天数计算？", "ans": "是", "choice": "B", "rule": "cap*days", "hidden": "cap", "ok": true}
+{"id": 148, "q": "你是否同意住宿费按“实际价与每晚上限的较小者”计算，即 7 晚共报销 2800 元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "min", "ok": true}
+{"id": 149, "q": "按规则A，这4晚的住宿费是否应为1600元？", "ans": "是", "choice": "A", "rule": "min(actual_price,cap)*days", "hidden": "cap", "ok": false}

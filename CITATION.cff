@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the paper."
+type: software
+title: "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed"
+abstract: "Artifact for the paper: synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
+authors:
+  - family-names: Qian
+    given-names: Dongwu
+    affiliation: "Independent Researcher"
+    email: qiandongwu123@qq.com
+year: 2026
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/REPLACE-WITH-USER/revision-ready-memory"
+keywords:
+  - memory
+  - reasoning traces
+  - premise revision
+  - counterfactual recomputation
+  - language models
