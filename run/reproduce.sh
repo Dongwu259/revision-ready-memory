@@ -148,3 +148,14 @@ for name, f in (("4B", "results/e16/out.jsonl"), ("1.7B", "results/e16/out_17b.j
         ok=sum(r["hotel_ok"] for r in rs)
         print(name, cond, ok, "/", len(rs), "stale", sum(r["stale"] for r in rs))
 PY2
+
+echo "[18] Table 3 identity audit (expect writer 374/400 identity, 345 revision, 0 right-wrong-rule)"
+python3 - <<'PY2'
+import json
+for name, f in (("writer", "data/e4/read_writer.jsonl"), ("oracle", "data/e4/read_oracle.jsonl")):
+    rows=[json.loads(l) for l in open(f, encoding="utf-8")]
+    n=len(rows)
+    ident=sum(bool(r["identity"]) for r in rows); rev=sum(bool(r["rev_ok"]) for r in rows)
+    bad=sum(1 for r in rows if r["rev_ok"] and not r["identity"])
+    print(name, "identity", ident, "/", n, "revision", rev, "/", n, "right-wrong-rule", bad)
+PY2

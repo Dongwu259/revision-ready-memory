@@ -67,6 +67,7 @@ Everything in `results/` was produced by the scripts in `code/` from the files i
 | E10 mixed adapter detection | conflict **98**, malformed **100**; update stays **100** |
 | E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
 | E16 fourth note arm | 4B: **98 / 80 / 58**; 1.7B: **65 / 55 / 49** (labeled / unlabeled / selected value, 100 items) |
+| Table 3 identity audit | writer identity **374/400**, revision **345/400**, 0 right-answer-wrong-rule; oracle **400/400**, **363/400** |
 
 These are the numbers behind the Identity section and the unfamiliar-family paragraph.
 

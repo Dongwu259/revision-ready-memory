@@ -27,7 +27,10 @@ Support: `lp_local.py` (batched local reader), `sft_single.py` (LoRA training), 
 - `e8/` — learned-reviser splits: train (3,309 ledgers), dev, test_id (+ test_id_clean, the 209 prompts absent from train), test_chain, test_ood (unseen shipping), test_hard (5-step, half double-premise)
 
 ## results/
-- `read4b_learned/oracle/free.jsonl`, `readflash_*.jsonl` — E3 reader runs
+- `read4b_oracle/free.jsonl`, `readflash_*.jsonl` — E3 reader runs; `results/e3/read4b_learned.jsonl` is the E3
+  "learned" condition, which is byte-identical to that experiment's oracle run (not the Table 3 writer run)
+- `data/e4/read_writer.jsonl`, `data/e4/read_oracle.jsonl` — the 400-item paired identity audit behind Table 3
+  (writer identity 374/400, revision 345/400; oracle 400/400, 363/400)
 - `grammar.jsonl` — E3d grammar selections (identity 65)
 - `probe.jsonl`, `probe_gen.jsonl`, `probe_menu.jsonl` — probing variants (100 / 67 / 84)
 - `pred_amb.jsonl`, `pred_unamb.jsonl` — rule-set writer outputs (150/150 sets)
