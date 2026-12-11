@@ -66,7 +66,7 @@ Everything in `results/` was produced by the scripts in `code/` from the files i
 | E9 wrong-rule detection (reviser) | consistent 100, conflict **9**, malformed **34** |
 | E10 mixed adapter detection | conflict **98**, malformed **100**; update stays **100** |
 | E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
-| E16 fourth note arm | labeled rule **98**, unlabeled **80**, selected value **58** (4B, 100 items) |
+| E16 fourth note arm | 4B: **98 / 80 / 58**; 1.7B: **65 / 55 / 49** (labeled / unlabeled / selected value, 100 items) |
 
 These are the numbers behind the Identity section and the unfamiliar-family paragraph.
 

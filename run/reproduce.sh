@@ -138,12 +138,13 @@ for f in ("A","B","C","D"):
     print(f, round(100*sum(r["ok"] for r in rows)/len(rows)))
 PY2
 
-echo "[17] E16 fourth note arm (expect min 98, nolabel 80, pad 58)"
+echo "[17] E16 fourth note arm (4B: 98/80/58; 1.7B: 65/55/49)"
 python3 - <<'PY2'
 import json
-rows=[json.loads(l) for l in open("results/e16/out.jsonl", encoding="utf-8")]
-for cond in ("min","nolabel","pad"):
-    rs=[r for r in rows if r["condition"]==cond]
-    ok=sum(r["hotel_ok"] for r in rs)
-    print(cond, ok, "/", len(rs), "stale", sum(r["stale"] for r in rs))
+for name, f in (("4B", "results/e16/out.jsonl"), ("1.7B", "results/e16/out_17b.jsonl")):
+    rows=[json.loads(l) for l in open(f, encoding="utf-8")]
+    for cond in ("min","nolabel","pad"):
+        rs=[r for r in rows if r["condition"]==cond]
+        ok=sum(r["hotel_ok"] for r in rs)
+        print(name, cond, ok, "/", len(rs), "stale", sum(r["stale"] for r in rs))
 PY2
