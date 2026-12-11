@@ -3,13 +3,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25040233.svg)](https://doi.org/10.5281/zenodo.25040233)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.16362-b31b1b.svg)](https://arxiv.org/abs/2612.16362)
 
 Artifact for the paper
 
 > **Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed**
-> Dongwu Qian · 2026
-
-<!-- TODO: add the arXiv link here once the preprint is announced. -->
+> Dongwu Qian · 2026 · [arXiv:2612.16362](https://arxiv.org/abs/2612.16362)
 
 A memory of a model's own reasoning is usually compressed to a budget and scored on recall.
 This repository contains the benchmark, the frozen model outputs, and the scripts behind every
@@ -152,6 +151,8 @@ If you use this artifact, please cite the paper:
   note   = {Preprint}
 }
 ```
+
+Paper: [arXiv:2612.16362](https://arxiv.org/abs/2612.16362) (DOI: [10.48550/arXiv.2612.16362](https://doi.org/10.48550/arXiv.2612.16362))
 
 Artifact DOI (all versions): [10.5281/zenodo.25040233](https://doi.org/10.5281/zenodo.25040233)
 This version (v1.0.0): [10.5281/zenodo.25040234](https://doi.org/10.5281/zenodo.25040234)

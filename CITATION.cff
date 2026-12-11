@@ -13,6 +13,16 @@ version: 1.0.0
 doi: 10.5281/zenodo.25040234
 license: MIT
 repository-code: "https://github.com/Dongwu259/revision-ready-memory"
+preferred-citation:
+  type: article
+  title: "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed"
+  authors:
+    - family-names: Qian
+      given-names: Dongwu
+      affiliation: "Independent Researcher"
+  year: 2026
+  doi: "10.48550/arXiv.2612.16362"
+  url: "https://arxiv.org/abs/2612.16362"
 keywords:
   - memory
   - reasoning traces
