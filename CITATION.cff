@@ -9,8 +9,8 @@ authors:
     affiliation: "Independent Researcher"
     email: qiandongwu123@qq.com
 year: 2026
-version: 1.0.0
-doi: 10.5281/zenodo.25040234
+version: 1.0.1
+doi: 10.5281/zenodo.25126530
 license: MIT
 repository-code: "https://github.com/Dongwu259/revision-ready-memory"
 preferred-citation:

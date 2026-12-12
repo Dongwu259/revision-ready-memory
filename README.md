@@ -156,6 +156,6 @@ If you use this artifact, please cite the paper:
 Paper: [arXiv:2612.16362](https://arxiv.org/abs/2612.16362) (DOI: [10.48550/arXiv.2612.16362](https://doi.org/10.48550/arXiv.2612.16362))
 
 Artifact DOI (all versions): [10.5281/zenodo.25040233](https://doi.org/10.5281/zenodo.25040233)
-This version (v1.0.0): [10.5281/zenodo.25040234](https://doi.org/10.5281/zenodo.25040234)
+This version (v1.0.1): [10.5281/zenodo.25126530](https://doi.org/10.5281/zenodo.25126530)
 
 A machine-readable record is in `CITATION.cff`.
