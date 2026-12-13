@@ -130,7 +130,9 @@ All items are synthetic; no human subjects, no personal data.
 - Retention: a 20-step ledger sequence is stable at 100% without pruning, but post-hoc pruning
   (dropping rules/values or old premises at step 10) drops revision to 0-11%.
 - The E8 test split shares 137/346 prompts with training (small value space); on the 209
-  non-overlapping prompts, update accuracy is 100/209, and the E11 refusal set has no overlap.
+  non-overlapping prompts, update accuracy is 209/209.
+- The E11 refusal set overlaps the training prompts on 270 of the 683 corrupted inputs; the
+  model refuses all 683, including 413 of 413 that it never saw.
 - E9 shows the reviser is not a verifier: it flags only 9% of rule-value conflicts and 34% of
   malformed rules.
 - The E8 "hard" split uses gold chains; the separate rollout experiment feeds each step the
