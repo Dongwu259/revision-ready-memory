@@ -18,13 +18,21 @@ number in the paper. The four results it backs:
    drops from 91% to 57%, and to 14% on configuration items.
 2. **What revision needs is the rule and the roles of its operands.** At a 4B reader, a note in
    rule form lifts the corrected quantity from 58% to 98%; the same rule with unlabeled operands
-   reaches 80%, and recording which operand was chosen adds nothing.
+   reaches 80%, and recording which operand was chosen adds nothing in the first draw. A
+   three-seed replication reproduces the ranking (97.0% rule, 82.3% unlabeled, 59.7% selected;
+   the comparison clause is 69.0%, +9.3 over selected) and localizes the label effect to items
+   where the correction flips which operand binds: 94.7% vs 64.7% on those items, 99–100%
+   otherwise.
 3. **Answer accuracy is not rule preservation.** A writer that transcribes the trace preserves
    the intended rule on 94% of items and answers 86% (oracle: 100% and 91%); a grammar selector
    answers 98% but matches the rule only 65%, so a third of its correct answers rest on the
-   wrong rule.
+   wrong rule. A ten-probe audit that adds equality, extreme ratios and day changes leaves
+   writer and selector identity unchanged (374/400 and 259/400).
 4. **Ambiguity has to be represented, not guessed.** A rule set plus one verified question
-   recovers the true rule on 100% of constructed ambiguous items, against 36% for guessing.
+   recovers the true rule on 100% of constructed ambiguous items, against 27% for guessing;
+   the guessed rule answers the correction correctly 36% of the time. A ten-probe audit
+   lowers the ambiguous-writer figure from 88/300 to 82/300 (27.3%), the paper's conservative
+   number.
 
 ## Quick start
 
@@ -46,7 +54,7 @@ results/    saved outputs behind the tables (frozen; read-only)
 run/        reproduce.sh — fast checks that need no GPU and no API key
 ```
 
-Everything in `results/` was produced by the scripts in `code/` from the files in `data/`.
+Model outputs in `results/` are frozen; the CPU checks recompute the reported numbers from them and from `data/`. The GPU steps that produced the frozen outputs are sketched below.
 
 ## What reproduces in seconds
 
@@ -68,8 +76,11 @@ Everything in `results/` was produced by the scripts in `code/` from the files i
 | E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
 | E16 fourth note arm | 4B: **98 / 80 / 58**; 1.7B: **65 / 55 / 49** (labeled / unlabeled / selected value, 100 items) |
 | Table 3 identity audit | writer identity **374/400**, revision **345/400**, 0 right-answer-wrong-rule; oracle **400/400**, **363/400** |
+| E17 three-seed replication | rule **97.0**, unlabeled **82.3**, selected **59.7**, comparison **69.0** (n=300/arm) |
+| E17 binding-switch split | switch: labeled **94.7**, unlabeled **64.7** (rule − unlabeled **+30.0**); non-switch **99.3 / 100**; unlabeled order within switch **45.6 / 93.3**; the two order halves are **60/40** switch |
+| E18 ten-probe identity audit | writer **374/400**, selector **259/400** (unchanged); ambiguous writer **82/300** (27.3%); oracle **400/400** |
 
-These are the numbers behind the Identity section and the unfamiliar-family paragraph.
+These are the numbers behind the paper's results and appendices.
 
 ## What needs a GPU or an API key
 
@@ -78,6 +89,7 @@ These are the numbers behind the Identity section and the unfamiliar-family para
 | Writer training (LoRA, Qwen3-4B) | GPU | `python3 code/sft_single.py --model <Qwen3-4B> --data data/e3m/train.jsonl --out <ckpt> --epochs 2` |
 | Writer prediction | GPU | `python3 code/e2_predict2.py --model <Qwen3-4B> --adapter <ckpt> --data <items> --out <preds>` |
 | Local reader (4B) runs | GPU | `python3 code/e3d_read.py --items ... --pred ... --memory learned --backend local` |
+| E17 three-seed reader runs | GPU | `MODEL=<Qwen3-4B> bash code/e17_run.sh` |
 | True rollout cascade | GPU | `python3 code/e8_rollout.py --data data/e8/test_hard.jsonl --adapter <ckpt> --out results/e8/rollout_tuned.jsonl` |
 | Flash steps (summaries, grammar selection, probing) | `DEEPSEEK_API_KEY` | export the key; `code/run_interrupt.py` is a thin env-var shim |
 | Compression curve (Table 1) | API | `python3 code/run_eval.py --items data/lp/items_200.jsonl ...` |
@@ -92,7 +104,9 @@ operand-order reversal set; readers were Qwen3-4B / Qwen3-1.7B and deepseek-flas
 | Table 1, compression | `data/lp/items_200.jsonl` | `code/run_eval.py` (API) |
 | Table 2, note ablation | `data/f1/items.jsonl` | `code/f1_gen.py`, `f1_run.py`, `f1_analyze.py` |
 | Table 2, fourth arm (unlabeled rule) | `data/e16/items.jsonl` | `code/e16_gen.py`; `results/e16/out.jsonl` |
+| E17 three-seed replication and switch split | `data/e17/items_*.jsonl` | `code/e17_gen.py`, `e17_run.sh`, `e17_eval.py`, `e17_switch.py`; `results/e17/` |
 | Table 3, identity (writer 94 / selector 65 / oracle 100) | `data/e4` (writer preds), `data/e3d` | `code/e3_audit.py`; saved `results/grammar.jsonl` |
+| E18 ten-probe identity audit | `data/e4`, `data/e3a` | `code/e18_probe_stress.py`; `results/e18/output.txt` |
 | Grammar writer, seen rules (100) and `max` (0) | `data/e3m` | `code/e3_audit.py` |
 | Ambiguity: guess vs rule set vs probe | `data/e3a`, `data/e3s` | `code/e3a_gen.py`, `e3s_build.py`, `e3s_eval.py`, `e3q_*.py` |
 | Unfamiliar families (E5/E6) | `data/e5`, `data/e6` | `code/e5_gen.py`, `e6_gen.py`, `e6_down.py` |
@@ -114,6 +128,10 @@ Each item is one JSON line with `prompt` (the trace and the schema instruction),
 used later), and, where relevant, `split`. Writer predictions are JSON lines with `values`
 (one string per field) or `raw` (free-form ledger). Reader outputs carry `rule`, `ok`, and
 optionally `copy`.
+
+The note-ablation items (E16/E17) instead use `notes` for the rendered arms, with `correction`,
+`probe`, `expect`/`expect_hotel` and `switch` (E17 also has `seed` and `order`); their result
+files are reader outputs (`item_id`, `condition`, `hotel_ok`, `stale`).
 
 All items are synthetic; no human subjects, no personal data.
 
@@ -151,13 +169,15 @@ If you use this artifact, please cite the paper:
   author = {Qian, Dongwu},
   title  = {Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed},
   year   = {2026},
-  note   = {Preprint}
+  eprint = {2612.16362},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  doi    = {10.48550/arXiv.2612.16362}
 }
 ```
 
 Paper: [arXiv:2612.16362](https://arxiv.org/abs/2612.16362) (DOI: [10.48550/arXiv.2612.16362](https://doi.org/10.48550/arXiv.2612.16362))
 
 Artifact DOI (all versions): [10.5281/zenodo.25040233](https://doi.org/10.5281/zenodo.25040233)
-This version (v1.0.1): [10.5281/zenodo.25126530](https://doi.org/10.5281/zenodo.25126530)
 
 A machine-readable record is in `CITATION.cff`.

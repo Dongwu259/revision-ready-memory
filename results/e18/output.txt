@@ -1,0 +1,19 @@
+writer (400 paired items, e4):
+  2 probes   identity=374/400 =  93.5%   breaks: {'unparseable': 26}
+  10 probes  identity=374/400 =  93.5%   breaks: {'unparseable': 26}
+selector (400 grammar items):
+  2 probes   identity=259/400 =  64.8%   breaks: {'probe1': 129, 'unparseable': 8, 'probe2': 4}
+  10 probes  identity=259/400 =  64.8%   breaks: {'probe1': 129, 'unparseable': 8, 'probe2': 4}
+ambiguous writer (300 items, e3a):
+  2 probes   identity= 88/300 =  29.3%   breaks: {'probe1': 139, 'unparseable': 47, 'probe2': 26}
+  10 probes  identity= 82/300 =  27.3%   breaks: {'probe1': 139, 'unparseable': 47, 'probe2': 26, 'probe4': 6}
+oracle sanity (gold vs gold):
+  10 probes  identity=400/400 = 100.0%   breaks: {}
+blind-spot check (synthetic, not in the data):
+  min(actual_price,cap)            2-probe identity=True  10-probe identity=False
+  cap*days                         2-probe identity=False  10-probe identity=False
+  min(actual_price,cap)*days       2-probe identity=True  10-probe identity=True
+
+identity by intended rule (10 probes):
+  writer: cap 200/200  min 174/200
+  selector: actual 121/133  cap 4/133  min 134/134

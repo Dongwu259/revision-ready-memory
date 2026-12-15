@@ -1,15 +1,19 @@
 # Manifest
 
 ## code/ (scripts)
-Generators: `e3_gen.py`, `e3m_gen.py`, `e3d_gen.py`, `e3a_gen.py`, `e3s_build.py`, `e5_gen.py`, `e6_gen.py`, `e7_gen.py`, `f1_gen.py`
+Generators: `e3_gen.py`, `e3m_gen.py`, `e3d_gen.py`, `e3a_gen.py`, `e3s_build.py`, `e5_gen.py`, `e6_gen.py`, `e7_gen.py`, `f1_gen.py`, `e13_gen.py`, `e16_gen.py`
 Reviser: `e8_gen.py`, `e8_check.py`, `e8_predict.py`, `e8_eval.py`, `e8_rollout.py`; wrong-rule robustness: `e9_gen.py`, `e9_run.py`
 Harnesses: `e3_summarize.py`, `e3_read.py`, `e3d_read.py`, `e3q_probe.py`, `e3q_gen.py`, `e3q_menu.py`, `e3q_local.py`, `e5_down.py`, `e6_down.py`, `e7_run.py`, `e2_predict2.py`, `run_eval.py`
 Evaluators: `e3_audit.py`, `e3m_eval.py`, `e3s_eval.py`, `e5_eval.py`, `e7_rescore.py`, `e7_check.py`, `e2_rulecheck.py`, `f1_analyze.py`, `analyze.py`
 Support: `lp_local.py` (batched local reader), `sft_single.py` (LoRA training), `run_interrupt.py` (API-key shim)
+E17/E18: `e17_gen.py`, `e17_eval.py`, `e17_switch.py`, `e17_run.sh`, `e18_probe_stress.py`
+Conditional/long-horizon: `e11_build.py`, `e11_eval.py`, `e13_run.py`
 
 ## data/
 - `lp/items_200.jsonl` — Latent Premise items (200, four domains)
 - `f1/items.jsonl` — paired note-format ablation items (100)
+- `e16/items.jsonl` — fourth note-arm items (100, labeled / operator-only; see E16)
+- `e17/items_*.jsonl` — three-seed note-ablation items (3 × 100; `switch`/`order` fields)
 - `e2/test_heldout.jsonl`, `e2/test_reversed.jsonl`, `e2/pred_1.7b_heldout.jsonl`, `e2c/dev.jsonl` — writer/renderer matrices
 - `e3/`, `e3z/` — paired rule items (400) and zero-shot rule items (200), with summaries
 - `e3d/` — days-correction items (400), writer predictions, grammar selections
@@ -45,3 +49,6 @@ Support: `lp_local.py` (batched local reader), `sft_single.py` (LoRA training), 
 - `e12/hidden_flash.jsonl`, `e12/hidden4b.jsonl` — same pilot with the question hidden
 - `e11/pred_e9.jsonl` — conditional adapter: refusal on corrupted ledgers, updates on consistent ones
 - `e8/` — base and tuned reviser outputs on id/chain/ood/hard, plus rollout_tuned and rollout_base (true cascade)
+- `e16/out.jsonl`, `e16/out_17b.jsonl` — fourth note-arm reader outputs (4B / 1.7B)
+- `e17/e17_*.jsonl` — three-seed reader outputs (4B; 3 × 400 rows)
+- `e18/output.txt` — ten-probe identity-audit output

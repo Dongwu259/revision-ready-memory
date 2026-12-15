@@ -1,13 +1,16 @@
 {
   "title": "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed",
   "upload_type": "software",
-  "description": "Artifact for the paper. Synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number: recall/revision dissociation, note-format ablation, rule-identity audit, and ambiguity resolution. Code is MIT-licensed; data and saved outputs are CC BY 4.0.",
+  "description": "Artifact for the paper. Synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number: recall/revision dissociation, note-format ablation and its three-seed binding-switch replication, rule-identity and ten-probe audit, and ambiguity resolution. Code is MIT-licensed; data and saved outputs are CC BY 4.0.",
   "creators": [
     {"name": "Qian, Dongwu", "affiliation": "Independent Researcher"}
   ],
   "license": "MIT",
   "access_right": "open",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "language": "eng",
-  "keywords": ["memory", "reasoning traces", "premise revision", "counterfactual recomputation", "language models"]
+  "keywords": ["memory", "reasoning traces", "premise revision", "counterfactual recomputation", "language models"],
+  "related_identifiers": [
+    {"identifier": "10.48550/arXiv.2612.16362", "relation": "isSupplementTo"}
+  ]
 }

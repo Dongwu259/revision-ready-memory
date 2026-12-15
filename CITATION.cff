@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper."
 type: software
 title: "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed"
-abstract: "Artifact for the paper: synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
+abstract: "Artifact for the paper: synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number, including the three-seed note-ablation replication and the ten-probe identity audit. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
 authors:
   - family-names: Qian
     given-names: Dongwu
     affiliation: "Independent Researcher"
     email: qiandongwu123@qq.com
 year: 2026
-version: 1.0.1
-doi: 10.5281/zenodo.25126530
+version: 1.0.2
+doi: 10.5281/zenodo.25040233
 license: MIT
 repository-code: "https://github.com/Dongwu259/revision-ready-memory"
 preferred-citation:

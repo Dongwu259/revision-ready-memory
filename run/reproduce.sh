@@ -159,3 +159,13 @@ for name, f in (("writer", "data/e4/read_writer.jsonl"), ("oracle", "data/e4/rea
     bad=sum(1 for r in rows if r["rev_ok"] and not r["identity"])
     print(name, "identity", ident, "/", n, "revision", rev, "/", n, "right-wrong-rule", bad)
 PY2
+
+echo "[19] E17 three-seed replication (expect rule 97.0, unlabeled 82.3, selected 59.7, comparison 69.0)"
+python3 code/e17_eval.py --items data/e17/items_20261213.jsonl data/e17/items_20261214.jsonl data/e17/items_20261215.jsonl \
+  --runs results/e17/e17_20261213.jsonl results/e17/e17_20261214.jsonl results/e17/e17_20261215.jsonl
+
+echo "[20] E17 binding-switch split (expect switch 94.7 vs 64.7; non-switch 99.3 vs 100; rule-nrule +30.0 / -0.7)"
+python3 code/e17_switch.py
+
+echo "[21] E18 ten-probe identity audit (expect writer 374/400, selector 259/400, ambiguous 82/300)"
+python3 code/e18_probe_stress.py
