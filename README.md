@@ -22,7 +22,10 @@ number in the paper. The four results it backs:
    three-seed replication reproduces the ranking (97.0% rule, 82.3% unlabeled, 59.7% selected;
    the comparison clause is 69.0%, +9.3 over selected) and localizes the label effect to items
    where the correction flips which operand binds: 94.7% vs 64.7% on those items, 99–100%
-   otherwise.
+   otherwise. At 1.7B, three seeds give rule 67.7%, unlabeled 62.7%, selected 45.0%, comparison
+   64.3%; the label contrast is only +5.0 (95% CI [−1.0, 11.3]) and is not switch-localized,
+   while the comparison clause (+19.3 over selected) and the rule-over-selected contrast
+   (+22.7) persist. The 4B label/switch pattern is model-size dependent.
 3. **Answer accuracy is not rule preservation.** A writer that transcribes the trace preserves
    the intended rule on 94% of items and answers 86% (oracle: 100% and 91%); a grammar selector
    answers 98% but matches the rule only 65%, so a third of its correct answers rest on the
@@ -32,7 +35,11 @@ number in the paper. The four results it backs:
    recovers the true rule on 100% of constructed ambiguous items, against 27% for guessing;
    the guessed rule answers the correction correctly 36% of the time. A ten-probe audit
    lowers the ambiguous-writer figure from 88/300 to 82/300 (27.3%), the paper's conservative
-   number.
+   number. The 100% is for the constructed {min,cap} pair: on the 200-item observation study a
+   fixed probe separates 143/200 pairs (50/100 balanced), while candidate-set filtering separates
+   all 200. Explicit enumeration lets the model pick a separating question on all 150 ambiguous
+   items (95/100 with the menu shuffled), so the earlier 84% is a short-answer-protocol artifact
+   rather than a capability limit.
 
 ## Quick start
 
@@ -78,7 +85,10 @@ Model outputs in `results/` are frozen; the CPU checks recompute the reported nu
 | Table 3 identity audit | writer identity **374/400**, revision **345/400**, 0 right-answer-wrong-rule; oracle **400/400**, **363/400** |
 | E17 three-seed replication | rule **97.0**, unlabeled **82.3**, selected **59.7**, comparison **69.0** (n=300/arm) |
 | E17 binding-switch split | switch: labeled **94.7**, unlabeled **64.7** (rule − unlabeled **+30.0**); non-switch **99.3 / 100**; unlabeled order within switch **45.6 / 93.3**; the two order halves are **60/40** switch |
+| E17 1.7B three-seed replication | rule **67.7**, unlabeled **62.7**, selected **45.0**, comparison **64.3** (n=300/arm); label **+5.0** [−1.0, 11.3], rule−selected **+22.7** [15.7, 29.3], comparison−selected **+19.3** [14.7, 24.3]; label switch **+8.0** vs non-switch **+2.0** |
 | E18 ten-probe identity audit | writer **374/400**, selector **259/400** (unchanged); ambiguous writer **82/300** (27.3%); oracle **400/400** |
+| E3q menu and E20 explicit enumeration | free **100/150** (67%), menu **126/150** (84%), filter **150/150**; explicit **150/150**, behavioral **150/150**; E20 shuffled **95/100** |
+| E20 fixed probe vs candidate-set filter | fixed **143/200** (balanced **50/100**); filter **200/200** (balanced **100/100**) |
 
 These are the numbers behind the paper's results and appendices.
 
@@ -90,6 +100,9 @@ These are the numbers behind the paper's results and appendices.
 | Writer prediction | GPU | `python3 code/e2_predict2.py --model <Qwen3-4B> --adapter <ckpt> --data <items> --out <preds>` |
 | Local reader (4B) runs | GPU | `python3 code/e3d_read.py --items ... --pred ... --memory learned --backend local` |
 | E17 three-seed reader runs | GPU | `MODEL=<Qwen3-4B> bash code/e17_run.sh` |
+| E17 1.7B three-seed reader runs | GPU | `MODEL=<Qwen3-1.7B> bash code/e17_run_17b.sh` |
+| E20 probe selection (flash) | API | `python3 code/e20_select.py --items data/e20/items.jsonl --out results/e20/model_menu.jsonl` |
+| E20 local 4B probe selection | GPU | `python3 code/e20_local.py --items data/e20/items_bal.jsonl --out results/e20/local4b_desc_bal.jsonl` |
 | True rollout cascade | GPU | `python3 code/e8_rollout.py --data data/e8/test_hard.jsonl --adapter <ckpt> --out results/e8/rollout_tuned.jsonl` |
 | Flash steps (summaries, grammar selection, probing) | `DEEPSEEK_API_KEY` | export the key; `code/run_interrupt.py` is a thin env-var shim |
 | Compression curve (Table 1) | API | `python3 code/run_eval.py --items data/lp/items_200.jsonl ...` |
@@ -104,9 +117,10 @@ operand-order reversal set; readers were Qwen3-4B / Qwen3-1.7B and deepseek-flas
 | Table 1, compression | `data/lp/items_200.jsonl` | `code/run_eval.py` (API) |
 | Table 2, note ablation | `data/f1/items.jsonl` | `code/f1_gen.py`, `f1_run.py`, `f1_analyze.py` |
 | Table 2, fourth arm (unlabeled rule) | `data/e16/items.jsonl` | `code/e16_gen.py`; `results/e16/out.jsonl` |
-| E17 three-seed replication and switch split | `data/e17/items_*.jsonl` | `code/e17_gen.py`, `e17_run.sh`, `e17_eval.py`, `e17_switch.py`; `results/e17/` |
+| E17 three-seed replication and switch split (4B / 1.7B) | `data/e17/items_*.jsonl` | `code/e17_gen.py`, `e17_run.sh`, `e17_run_17b.sh`, `e17_eval.py`, `e17_switch.py`, `e17_switch_17b.py`; `results/e17/`, `results/e17_17b/` |
 | Table 3, identity (writer 94 / selector 65 / oracle 100) | `data/e4` (writer preds), `data/e3d` | `code/e3_audit.py`; saved `results/grammar.jsonl` |
 | E18 ten-probe identity audit | `data/e4`, `data/e3a` | `code/e18_probe_stress.py`; `results/e18/output.txt` |
+| E20 probe selection and explicit enumeration | `data/e20/items*.jsonl` | `code/e20_gen.py`, `e20_select.py`, `e3q_menu_cot.py`; `results/e20/`, `results/probe_menu_cot*.jsonl` |
 | Grammar writer, seen rules (100) and `max` (0) | `data/e3m` | `code/e3_audit.py` |
 | Ambiguity: guess vs rule set vs probe | `data/e3a`, `data/e3s` | `code/e3a_gen.py`, `e3s_build.py`, `e3s_eval.py`, `e3q_*.py` |
 | Unfamiliar families (E5/E6) | `data/e5`, `data/e6` | `code/e5_gen.py`, `e6_gen.py`, `e6_down.py` |
@@ -131,7 +145,9 @@ optionally `copy`.
 
 The note-ablation items (E16/E17) instead use `notes` for the rendered arms, with `correction`,
 `probe`, `expect`/`expect_hotel` and `switch` (E17 also has `seed` and `order`); their result
-files are reader outputs (`item_id`, `condition`, `hotel_ok`, `stale`).
+files are reader outputs (`item_id`, `condition`, `hotel_ok`, `stale`). E20 items store the
+candidate rule set, a six-question menu, and each candidate's deterministic answer; their
+result files store the selected `qid` and an `informative` flag.
 
 All items are synthetic; no human subjects, no personal data.
 

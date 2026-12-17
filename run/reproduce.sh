@@ -169,3 +169,29 @@ python3 code/e17_switch.py
 
 echo "[21] E18 ten-probe identity audit (expect writer 374/400, selector 259/400, ambiguous 82/300)"
 python3 code/e18_probe_stress.py
+
+echo "[22] E3q menu and E20 explicit enumeration (expect free 100/150, menu 126/150, filter 150/150, explicit 150/150, behavioral 150/150, E20 shuffled 95/100)"
+python3 - <<'PY2'
+import json
+for f, key in [("results/probe_gen.jsonl", "ok"), ("results/probe_menu.jsonl", "ok"),
+               ("results/probe.jsonl", "ok"), ("results/probe_menu_cot.jsonl", "ok"),
+               ("results/probe_menu_cot_behavioral.jsonl", "ok"),
+               ("results/e20/model_cot_bal_shuffle2.jsonl", "informative")]:
+    rows = [json.loads(l) for l in open(f, encoding="utf-8")]
+    print(f, sum(bool(r[key]) for r in rows), "/", len(rows))
+PY2
+
+echo "[23] E20 fixed probe vs candidate-set filter (expect fixed 143/200, fixed_bal 50/100, filter 200/200, filter_bal 100/100)"
+python3 - <<'PY2'
+import json
+for f in ("results/e20/fixed.jsonl", "results/e20/fixed_bal.jsonl",
+          "results/e20/oracle.jsonl", "results/e20/oracle_bal.jsonl"):
+    rows = [json.loads(l) for l in open(f, encoding="utf-8")]
+    print(f, sum(bool(r["informative"]) for r in rows), "/", len(rows))
+PY2
+
+echo "[24] E17 1.7B three-seed replication (expect rule 67.7, unlabeled 62.7, selected 45.0, comparison 64.3; rule-nrule +5.0 [-1.0,11.3])"
+python3 code/e17_eval.py --items data/e17/items_20261213.jsonl data/e17/items_20261214.jsonl data/e17/items_20261215.jsonl   --runs results/e17_17b/e17_17b_20261213.jsonl results/e17_17b/e17_17b_20261214.jsonl results/e17_17b/e17_17b_20261215.jsonl
+
+echo "[25] E17 1.7B binding-switch split (expect label +8.0 [-0.7,17.3] switch, +2.0 non-switch)"
+python3 code/e17_switch_17b.py
