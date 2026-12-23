@@ -9,7 +9,7 @@ python3 code/e3_audit.py --pred data/e3d/grammar.jsonl --items data/e3d/test.jso
 echo "[2a] grammar-trained writer, seen rules (expect identity 100)"
 python3 code/e3_audit.py --pred data/e3m/pred_test.jsonl --items data/e3m/test.jsonl
 
-echo "[2b] grammar-trained writer, held-out operator max (expect identity 0)"
+echo "[2b] grammar-trained writer, held-out operator max (expect parseable 75, identity 53; corrected parser)"
 python3 code/e3_audit.py --pred data/e3m/pred_max.jsonl --items data/e3m/max_test.jsonl
 
 echo "[3] paired-dependency scorer: self-check + saved ledgers (expect PASS, pairs 68/100)"
@@ -195,3 +195,6 @@ python3 code/e17_eval.py --items data/e17/items_20261213.jsonl data/e17/items_20
 
 echo "[25] E17 1.7B binding-switch split (expect label +8.0 [-0.7,17.3] switch, +2.0 non-switch)"
 python3 code/e17_switch_17b.py
+
+echo "[27] rule parser gold tests (expect PASS)"
+python3 code/test_rulecheck.py

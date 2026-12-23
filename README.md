@@ -1,4 +1,4 @@
-# Revision-Ready Memory
+# Revision-Ready Memory: Evaluating Compressed Agent Memory Under Changing Premises
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE-DATA)
@@ -7,15 +7,17 @@
 
 Artifact for the paper
 
-> **Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed**
+> **Evaluating Compressed Agent Memory Under Changing Premises**
 > Dongwu Qian · 2026 · [arXiv:2612.16362](https://arxiv.org/abs/2612.16362)
+
+> **v1.0.4 correction release (2026-12-23).** This release fixes the `max` parser, adds gold tests, and records the paper's correction from 57% to 62%. The paper is now an evaluation-validity study; see `CORRECTIONS.md`. Some v1.0.3 README component claims (for example 0% held-out `max`, the 392/132 joint count, and the 27% guessing baseline) are superseded and should not be cited as the v4 paper's results.
 
 A memory of a model's own reasoning is usually compressed to a budget and scored on recall.
 This repository contains the benchmark, the frozen model outputs, and the scripts behind every
 number in the paper. The four results it backs:
 
 1. **Recall does not imply revision.** A 32-character summary keeps recall at 98% while revision
-   drops from 91% to 57%, and to 14% on configuration items.
+   drops from 91% to 62%, and to 14% on configuration items.
 2. **What revision needs is the rule and the roles of its operands.** At a 4B reader, a note in
    rule form lifts the corrected quantity from 58% to 98%; the same rule with unlabeled operands
    reaches 80%, and recording which operand was chosen adds nothing in the first draw. A
@@ -71,7 +73,7 @@ Model outputs in `results/` are frozen; the CPU checks recompute the reported nu
 |---|---|
 | Rule-identity audit on the grammar selector | identity **65** overall (min 100, cap 3, actual 91) |
 | Grammar-trained writer, rules it has seen | identity **100** on all three |
-| Grammar-trained writer, held-out operator `max` | identity **0** (parseable 22) |
+| Grammar-trained writer, held-out operator `max` | identity **53** (parseable 75; corrected parser, two-probe) |
 | Paired-dependency scorer self-check + saved ledgers | **PASS**, pairs **68/100** |
 | Ambiguity: rule-set writer on ambiguous items | 150/150 two-member sets |
 | E8 data self-check | 0 problems (3,309 training ledgers) |

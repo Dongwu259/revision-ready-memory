@@ -1,17 +1,17 @@
 {
-  "title": "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed",
+  "title": "Evaluating Compressed Agent Memory Under Changing Premises",
   "upload_type": "software",
-  "description": "Artifact for the paper. Synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number: recall/revision dissociation, note-format ablation and its three-seed replication at 4B (stratified by binding switch) and 1.7B, rule-identity and ten-probe audit, ambiguity resolution, and probe-selection robustness. Code is MIT-licensed; data and saved outputs are CC BY 4.0.",
+  "description": "Artifact for the evaluation-validity paper Evaluating Compressed Agent Memory Under Changing Premises. Synthetic benchmark, frozen model outputs, and scripts for the recall/revision dissociation, E17 format and direction analyses, E3d/E4 execution and identity audits, and the GSM8K-derived natural-trace pilot. v1.0.4 fixes the max parser and includes gold tests; the paper corrects the short-summary revision endpoint from 57% to 62%. Code is MIT-licensed; data and saved outputs are CC BY 4.0.",
   "creators": [
     {"name": "Qian, Dongwu", "affiliation": "Independent Researcher"}
   ],
   "license": "MIT",
   "access_right": "open",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "language": "eng",
   "keywords": ["memory", "reasoning traces", "premise revision", "counterfactual recomputation", "language models"],
   "related_identifiers": [
     {"identifier": "10.48550/arXiv.2612.16362", "relation": "isSupplementTo"},
-    {"identifier": "https://github.com/Dongwu259/revision-ready-memory/tree/v1.0.3", "relation": "isSupplementTo"}
+    {"identifier": "https://github.com/Dongwu259/revision-ready-memory/tree/v1.0.4", "relation": "isSupplementTo"}
   ]
 }

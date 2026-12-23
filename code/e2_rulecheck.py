@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """检查 ledger 里的规则表达式是否「可求值且与值一致」。
 
-支持的语法很小：数字、字段名、+、*、括号、min(a,b)。这也正是我们要求模型写的语法。
+支持的语法很小：数字、字段名、+、*、括号、min(a,b)、max(a,b)。max 是对旧版只支持 min 的修正。
 
 用法：
   python3 e2_rulecheck.py e2s/pred_1.7b_heldout.jsonl
@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-TOKEN = re.compile(r"\s*(min|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[()+*,])")
+TOKEN = re.compile(r"\s*(min|max|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|[()+*,])")
 
 
 def tokenize(s: str) -> list[str]:
@@ -63,14 +63,15 @@ class P:
             v = self.expr()
             self.eat(")")
             return v
-        if tok == "min":
-            self.eat("min")
+        if tok in ("min", "max"):
+            op = tok
+            self.eat(op)
             self.eat("(")
             a = self.expr()
             self.eat(",")
             b = self.expr()
             self.eat(")")
-            return min(a, b)
+            return min(a, b) if op == "min" else max(a, b)
         if tok is None:
             raise ValueError("unexpected end")
         self.eat()

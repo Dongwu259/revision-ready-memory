@@ -1,21 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper."
 type: software
-title: "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed"
-abstract: "Artifact for the paper: synthetic benchmark, frozen model outputs, and scripts that reproduce every reported number, including the three-seed note-ablation replication at 4B (stratified by binding switch) and 1.7B, the ten-probe identity audit, and the probe-selection robustness audit. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
+title: "Evaluating Compressed Agent Memory Under Changing Premises"
+abstract: "Artifact for the evaluation-validity paper Evaluating Compressed Agent Memory Under Changing Premises: synthetic benchmark, frozen model outputs, and scripts for the recall/revision dissociation, E17 format and direction analyses, E3d/E4 execution and identity audits, and the GSM8K-derived natural-trace pilot. v1.0.4 fixes the max parser and includes gold tests. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
 authors:
   - family-names: Qian
     given-names: Dongwu
     affiliation: "Independent Researcher"
     email: qiandongwu123@qq.com
 year: 2026
-version: 1.0.3
+version: 1.0.4
 doi: 10.5281/zenodo.25040233
 license: MIT
 repository-code: "https://github.com/Dongwu259/revision-ready-memory"
 preferred-citation:
   type: article
-  title: "Revision-Ready Memory: What a Note Must Keep So That a Changed Premise Can Be Recomputed"
+  title: "Evaluating Compressed Agent Memory Under Changing Premises"
   authors:
     - family-names: Qian
       given-names: Dongwu
