@@ -3,8 +3,8 @@
 ## code/ (scripts)
 Generators: `e3_gen.py`, `e3m_gen.py`, `e3d_gen.py`, `e3a_gen.py`, `e3s_build.py`, `e5_gen.py`, `e6_gen.py`, `e7_gen.py`, `f1_gen.py`, `e13_gen.py`, `e16_gen.py`
 Reviser: `e8_gen.py`, `e8_check.py`, `e8_predict.py`, `e8_eval.py`, `e8_rollout.py`; wrong-rule robustness: `e9_gen.py`, `e9_run.py`
-Harnesses: `e3_summarize.py`, `e3_read.py`, `e3d_read.py`, `e3q_probe.py`, `e3q_gen.py`, `e3q_menu.py`, `e3q_local.py`, `e5_down.py`, `e6_down.py`, `e7_run.py`, `e2_predict2.py`, `run_eval.py`
-Evaluators: `e3_audit.py`, `e3m_eval.py`, `e3s_eval.py`, `e5_eval.py`, `e7_rescore.py`, `e7_check.py`, `e2_rulecheck.py`, `test_rulecheck.py` (gold min/max tests), `f1_analyze.py`, `analyze.py`
+Harnesses: `e3_summarize.py`, `e3_read.py`, `e3d_read.py`, `e3q_probe.py`, `e3q_gen.py`, `e3q_menu.py`, `e3q_local.py`, `e5_down.py`, `e6_down.py`, `e7_run.py`, `e2_predict2.py`, `run_eval.py`, `make_summaries.py`, `gen_items.py`
+Evaluators: `e3_audit.py`, `e3m_eval.py`, `e3s_eval.py`, `e5_eval.py`, `e7_rescore.py`, `e7_check.py`, `e2_rulecheck.py`, `test_rulecheck.py` (gold min/max tests), `lp_recount.py` (LP headline/joint/78-22 assertions), `f1_analyze.py`, `analyze.py`
 Support: `lp_local.py` (batched local reader), `sft_single.py` (LoRA training), `run_interrupt.py` (API-key shim)
 E17/E18: `e17_gen.py`, `e17_eval.py`, `e17_switch.py`, `e17_run.sh`, `e17_switch_17b.py`, `e17_run_17b.sh`, `e18_probe_stress.py`
 E20: `e20_gen.py`, `e20_select.py`, `e20_local.py`, `e3q_menu_cot.py`
@@ -61,3 +61,7 @@ Conditional/long-horizon: `e11_build.py`, `e11_eval.py`, `e13_run.py`
 ## v1.0.4 correction notes
 - `CORRECTIONS.md` — max-parser/gold-test fix, paper 57→62 correction, and deprecated v1.0.3 component claims.
 - `code/test_rulecheck.py` — gold min/max parser regression test.
+
+## data/lp/ (v1.0.5 candidate)
+- `items_200.jsonl`, `runs/{full,summary120,summary30,rag}.jsonl`, `summaries/*.jsonl`, and `README.md`.
+- The full file has 200 `kept` (full trace) and 200 `dropped` (no-note) rows.

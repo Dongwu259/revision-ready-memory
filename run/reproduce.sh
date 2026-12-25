@@ -198,3 +198,6 @@ python3 code/e17_switch_17b.py
 
 echo "[27] rule parser gold tests (expect PASS)"
 python3 code/test_rulecheck.py
+
+echo "[28] LP recount: 196/124/182, joint 120/76/4/0, 78/22 split (expect PASS)"
+python3 code/lp_recount.py

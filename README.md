@@ -10,38 +10,16 @@ Artifact for the paper
 > **Evaluating Compressed Agent Memory Under Changing Premises**
 > Dongwu Qian · 2026 · [arXiv:2612.16362](https://arxiv.org/abs/2612.16362)
 
-> **v1.0.4 correction release (2026-12-23).** This release fixes the `max` parser, adds gold tests, and records the paper's correction from 57% to 62%. The paper is now an evaluation-validity study; see `CORRECTIONS.md`. Some v1.0.3 README component claims (for example 0% held-out `max`, the 392/132 joint count, and the 27% guessing baseline) are superseded and should not be cited as the v4 paper's results.
+> **v1.0.5 (2026-12-25).** Adds LP frozen runs/recount and corrects the v1.0.4 count/percentage typo. The current paper (v4) is an evaluation-validity study; E12 and E16 are withdrawn. See `CORRECTIONS.md`.
 
-A memory of a model's own reasoning is usually compressed to a budget and scored on recall.
-This repository contains the benchmark, the frozen model outputs, and the scripts behind every
-number in the paper. The four results it backs:
+The current paper is an evaluation-validity study. This repository supports:
 
-1. **Recall does not imply revision.** A 32-character summary keeps recall at 98% while revision
-   drops from 91% to 62%, and to 14% on configuration items.
-2. **What revision needs is the rule and the roles of its operands.** At a 4B reader, a note in
-   rule form lifts the corrected quantity from 58% to 98%; the same rule with unlabeled operands
-   reaches 80%, and recording which operand was chosen adds nothing in the first draw. A
-   three-seed replication reproduces the ranking (97.0% rule, 82.3% unlabeled, 59.7% selected;
-   the comparison clause is 69.0%, +9.3 over selected) and localizes the label effect to items
-   where the correction flips which operand binds: 94.7% vs 64.7% on those items, 99–100%
-   otherwise. At 1.7B, three seeds give rule 67.7%, unlabeled 62.7%, selected 45.0%, comparison
-   64.3%; the label contrast is only +5.0 (95% CI [−1.0, 11.3]) and is not switch-localized,
-   while the comparison clause (+19.3 over selected) and the rule-over-selected contrast
-   (+22.7) persist. The 4B label/switch pattern is model-size dependent.
-3. **Answer accuracy is not rule preservation.** A writer that transcribes the trace preserves
-   the intended rule on 94% of items and answers 86% (oracle: 100% and 91%); a grammar selector
-   answers 98% but matches the rule only 65%, so a third of its correct answers rest on the
-   wrong rule. A ten-probe audit that adds equality, extreme ratios and day changes leaves
-   writer and selector identity unchanged (374/400 and 259/400).
-4. **Ambiguity has to be represented, not guessed.** A rule set plus one verified question
-   recovers the true rule on 100% of constructed ambiguous items, against 27% for guessing;
-   the guessed rule answers the correction correctly 36% of the time. A ten-probe audit
-   lowers the ambiguous-writer figure from 88/300 to 82/300 (27.3%), the paper's conservative
-   number. The 100% is for the constructed {min,cap} pair: on the 200-item observation study a
-   fixed probe separates 143/200 pairs (50/100 balanced), while candidate-set filtering separates
-   all 200. Explicit enumeration lets the model pick a separating question on all 150 ambiguous
-   items (95/100 with the menu shuffled), so the earlier 84% is a short-answer-protocol artifact
-   rather than a capability limit.
+1. **LP compression (200 items).** 32-character-target summaries preserve T5 at 196/200 but achieve 124/200 T6; full traces achieve 182/200. The post-hoc planning/configuration split is 2/78 vs 61/78 on changed targets and 22/22 vs 21/22 on unchanged targets; the joint table is 120/76/4/0.
+2. **E17 note-format ablation (300 per arm).** Four rendered-note arms at Qwen3-4B and Qwen3-1.7B, direction cells, and the generator shortcuts (300/300 and 219/300). These are descriptive; the paper does not claim labels are necessary.
+3. **E3d/E4 execution and identity.** 400 grammar selections answer all day changes; cap-crossing identity is 259/400. E4 writer joint outcomes are 345/29/0/26 and oracle outcomes 363/37/0/0; E18 ten-probe identity and the held-out `max` audit are also supported.
+4. **Withdrawn claims.** E12 (natural-trace pilot) and E16 (C arm unavailable) are not current paper claims. Historical component results remain in `data/` and `results/` for traceability; see `CORRECTIONS.md`.
+
+The LP runs use DeepSeek-V4.1-Flash for the T1 trace/summary/reader; E17/E3d/E4 use Qwen3-4B or Qwen3-1.7B. The current article is the evaluation-validity revision of arXiv:2612.16362 (v4 local candidate); old v3 is public but superseded.
 
 ## Quick start
 
@@ -73,7 +51,7 @@ Model outputs in `results/` are frozen; the CPU checks recompute the reported nu
 |---|---|
 | Rule-identity audit on the grammar selector | identity **65** overall (min 100, cap 3, actual 91) |
 | Grammar-trained writer, rules it has seen | identity **100** on all three |
-| Grammar-trained writer, held-out operator `max` | identity **53** (parseable 75; corrected parser, two-probe) |
+| Grammar-trained writer, held-out operator `max` | identity **106/200** (53.0%; parseable **150/200**, 75.0%; corrected parser, two-probe) |
 | Paired-dependency scorer self-check + saved ledgers | **PASS**, pairs **68/100** |
 | Ambiguity: rule-set writer on ambiguous items | 150/150 two-member sets |
 | E8 data self-check | 0 problems (3,309 training ledgers) |
@@ -83,7 +61,7 @@ Model outputs in `results/` are frozen; the CPU checks recompute the reported nu
 | E9 wrong-rule detection (reviser) | consistent 100, conflict **9**, malformed **34** |
 | E10 mixed adapter detection | conflict **98**, malformed **100**; update stays **100** |
 | E11 conditional policy | inconsistent **100% refused** (0 harmful), consistent **100% updated** (0 false refusal) |
-| E16 fourth note arm | 4B: **98 / 80 / 58**; 1.7B: **65 / 55 / 49** (labeled / unlabeled / selected value, 100 items) |
+| Historical E16 (withdrawn) | 4B: **98 / 80 / 58**; 1.7B: **65 / 55 / 49** (labeled / unlabeled / selected value, 100 items) |
 | Table 3 identity audit | writer identity **374/400**, revision **345/400**, 0 right-answer-wrong-rule; oracle **400/400**, **363/400** |
 | E17 three-seed replication | rule **97.0**, unlabeled **82.3**, selected **59.7**, comparison **69.0** (n=300/arm) |
 | E17 binding-switch split | switch: labeled **94.7**, unlabeled **64.7** (rule − unlabeled **+30.0**); non-switch **99.3 / 100**; unlabeled order within switch **45.6 / 93.3**; the two order halves are **60/40** switch |
@@ -92,7 +70,7 @@ Model outputs in `results/` are frozen; the CPU checks recompute the reported nu
 | E3q menu and E20 explicit enumeration | free **100/150** (67%), menu **126/150** (84%), filter **150/150**; explicit **150/150**, behavioral **150/150**; E20 shuffled **95/100** |
 | E20 fixed probe vs candidate-set filter | fixed **143/200** (balanced **50/100**); filter **200/200** (balanced **100/100**) |
 
-These are the numbers behind the paper's results and appendices.
+Rows for E8--E11, E16, E3q/E20 and the binding-switch split are historical component checks. The current paper's claims are LP, E17, E3d/E4, E18 and the held-out `max` audit; see the text above and `CORRECTIONS.md`.
 
 ## What needs a GPU or an API key
 
@@ -114,16 +92,18 @@ operand-order reversal set; readers were Qwen3-4B / Qwen3-1.7B and deepseek-flas
 
 ## Mapping from the paper to files
 
+Rows marked historical are retained for traceability and are not current v4 paper claims.
+
 | Paper item | Data | Script / saved result |
 |---|---|---|
 | Table 1, compression | `data/lp/items_200.jsonl` | `code/run_eval.py` (API) |
 | Table 2, note ablation | `data/f1/items.jsonl` | `code/f1_gen.py`, `f1_run.py`, `f1_analyze.py` |
-| Table 2, fourth arm (unlabeled rule) | `data/e16/items.jsonl` | `code/e16_gen.py`; `results/e16/out.jsonl` |
+| Historical E16 fourth arm (withdrawn) | `data/e16/items.jsonl` | `code/e16_gen.py`; `results/e16/out.jsonl` |
 | E17 three-seed replication and switch split (4B / 1.7B) | `data/e17/items_*.jsonl` | `code/e17_gen.py`, `e17_run.sh`, `e17_run_17b.sh`, `e17_eval.py`, `e17_switch.py`, `e17_switch_17b.py`; `results/e17/`, `results/e17_17b/` |
 | Table 3, identity (writer 94 / selector 65 / oracle 100) | `data/e4` (writer preds), `data/e3d` | `code/e3_audit.py`; saved `results/grammar.jsonl` |
 | E18 ten-probe identity audit | `data/e4`, `data/e3a` | `code/e18_probe_stress.py`; `results/e18/output.txt` |
 | E20 probe selection and explicit enumeration | `data/e20/items*.jsonl` | `code/e20_gen.py`, `e20_select.py`, `e3q_menu_cot.py`; `results/e20/`, `results/probe_menu_cot*.jsonl` |
-| Grammar writer, seen rules (100) and `max` (0) | `data/e3m` | `code/e3_audit.py` |
+| Grammar writer, seen rules (100) and `max` audit (106/200; parseable 150/200) | `data/e3m` | `code/e3_audit.py` |
 | Ambiguity: guess vs rule set vs probe | `data/e3a`, `data/e3s` | `code/e3a_gen.py`, `e3s_build.py`, `e3s_eval.py`, `e3q_*.py` |
 | Unfamiliar families (E5/E6) | `data/e5`, `data/e6` | `code/e5_gen.py`, `e6_gen.py`, `e6_down.py` |
 | Paired dependency (E7) | `data/e7/test.jsonl`, `data/e7/pred.jsonl` | `code/e7_rescore.py`, `e7_check.py` |

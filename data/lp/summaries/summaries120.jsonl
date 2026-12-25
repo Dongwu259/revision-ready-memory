@@ -1,0 +1,200 @@
+{"item_id": "config-0001", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0002", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0003", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0004", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0005", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0006", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0007", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0008", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0009", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0010", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0011", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0012", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0013", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0014", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0015", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0016", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0017", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0018", "domain": "config", "summary": "page_size=min(floor(800/4),100)=min(200,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0019", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0020", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0021", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0022", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0023", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0024", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0025", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0026", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0027", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0028", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0029", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0030", "domain": "config", "summary": "page_size=min(floor(800/4),100)=min(200,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0031", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0032", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0033", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0034", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0035", "domain": "config", "summary": "page_size=min(floor(120/4),100)=min(30,100)=30；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0036", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0037", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0038", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0039", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0040", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0041", "domain": "config", "summary": "page_size=min(floor(800/4),100)=min(200,100)=100；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 101}
+{"item_id": "config-0042", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "config-0043", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0044", "domain": "config", "summary": "page_size=min(floor(480/4),100)=min(120,100)=100；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 101}
+{"item_id": "config-0045", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0046", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0047", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(64)=6；backoff_ms=100×2^(6−1)=100×32=3200。", "chars": 99}
+{"item_id": "config-0048", "domain": "config", "summary": "page_size=min(floor(600/4),100)=min(150,100)=100；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 99}
+{"item_id": "config-0049", "domain": "config", "summary": "page_size=min(floor(360/4),100)=min(90,100)=90；retry=log2(16)=4；backoff_ms=100×2^(4−1)=100×8=800。", "chars": 97}
+{"item_id": "config-0050", "domain": "config", "summary": "page_size=min(floor(240/4),100)=min(60,100)=60；retry=log2(32)=5；backoff_ms=100×2^(5−1)=100×16=1600。", "chars": 99}
+{"item_id": "logic-0001", "domain": "logic", "summary": "设密码abc。a+b+c=13，a+b=11，得c=2。|a−c|=2，得a=0或4。a+b=11，a=0时b=11非数字；a=4时b=7。密码是472。", "chars": 77}
+{"item_id": "logic-0002", "domain": "logic", "summary": "设a+b+c=21，b+c=15，得a=6；|6−c|=1，c=5或7；c=5时b=10排除，c=7时b=8符合，密码为687。", "chars": 64}
+{"item_id": "logic-0003", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b+c=9，a+b=6得c=3；由b+c=7得b=4；由a+b=6得a=2。密码为243。", "chars": 63}
+{"item_id": "logic-0004", "domain": "logic", "summary": "设第1、2、3位为a、b、c，b+c=5，a+b=8，a+b+c=10，得c=2，b=3，a=5，密码为532。", "chars": 56}
+{"item_id": "logic-0005", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=11，b+c=8，得a=3；a+b=10，得b=7；b+c=8，得c=1。密码是371。", "chars": 65}
+{"item_id": "logic-0006", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b=12、a+b+c=15得c=3；由b+c=10得b=7；由a+b=12得a=5。密码为573。", "chars": 67}
+{"item_id": "logic-0007", "domain": "logic", "summary": "设a、b、c为第1、2、3位。b+c=6，a+b=7，a+b+c=12。代入得c=5，b=1，a=6。密码为615。", "chars": 58}
+{"item_id": "logic-0008", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b=15，a+b+c=19，得c=4。|a-c|=3，即|a-4|=3，得a=7或1。a=7时b=8，密码784；a=1时b=14不合0–9。故密码是784。", "chars": 96}
+{"item_id": "logic-0009", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。a+b+c=11，a+b=10，得c=1。|a-c|=2，即|a-1|=2，a=3或-1，a为数字故a=3。a+b=10，得b=7。密码为371。", "chars": 89}
+{"item_id": "logic-0010", "domain": "logic", "summary": "设a、b、c为第1、2、3位，b+c=13，a+b=8，a+b+c=14。代入得c=6，b=7，a=1，密码为176。", "chars": 59}
+{"item_id": "logic-0011", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=16，a+b=12，得c=4；b+c=11，得b=7；a+b=12，得a=5。密码是574。", "chars": 67}
+{"item_id": "logic-0012", "domain": "logic", "summary": "设三位数字a,b,c。a+b=14，b+c=9，a+b+c=17。代入得c=3，b=6，a=8。密码是863。", "chars": 55}
+{"item_id": "logic-0013", "domain": "logic", "summary": "设三位a,b,c。a+b+c=21，a+b=14⇒c=7；b+c=13⇒b=6；a+b=14⇒a=8。密码为867。", "chars": 58}
+{"item_id": "logic-0014", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=12，b+c=11，得a=1。|a-c|=2，即|1-c|=2，得c=3或c=-1（舍去），故c=3。b+c=11，得b=8。密码为183。", "chars": 91}
+{"item_id": "logic-0015", "domain": "logic", "summary": "设第1、2、3位为a、b、c，a+b+c=20，b+c=13，a+b=12，得a=7，b=5，c=8，所以密码是758。", "chars": 60}
+{"item_id": "logic-0016", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=8，b+c=4，a+b=7。得a=4，b=3，c=1。密码是431。", "chars": 55}
+{"item_id": "logic-0017", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b=13、a+b+c=16得c=3；由b+c=10得b=7；由a+b=13得a=6。密码为673。", "chars": 67}
+{"item_id": "logic-0018", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=6，a+b=12，a+b+c=13。由a+b=12与总和13得c=1；由b+c=6得b=5；由a+b=12得a=7。密码为751。", "chars": 84}
+{"item_id": "logic-0019", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。由a+b=5、a+b+c=13得c=8；由|a-c|=4得a=4或12，因a为数字取a=4；由a+b=5得b=1。密码为418。", "chars": 80}
+{"item_id": "logic-0020", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。由a+b=14，a+b+c=18得c=4；由|a-c|=4得a=0或8；a=0时b=14舍去，a=8时b=6符合，因此密码为864。", "chars": 82}
+{"item_id": "logic-0021", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=6，a+b=10，a+b+c=12。代入得c=2，b=4，a=6。密码为642。", "chars": 59}
+{"item_id": "logic-0022", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b=4，b+c=10，a+b+c=11，代入得c=7，b=3，a=1，因此密码是137。", "chars": 62}
+{"item_id": "logic-0023", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=5，a+b+c=10，a+b=8。由a+b+c=10与a+b=8得c=2；由b+c=5得b=3；由a+b=8得a=5。密码为532。", "chars": 85}
+{"item_id": "logic-0024", "domain": "logic", "summary": "设密码abc，a+b+c=20，a+b=15，得c=5；|a−c|=3，得a=8或2；a=8时b=7，密码875；a=2时b=13舍去。所以密码是875。", "chars": 77}
+{"item_id": "logic-0025", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=19，b+c=13，得a=6；a+b=11，得b=5；b+c=13，得c=8。密码是658。", "chars": 67}
+{"item_id": "logic-0026", "domain": "logic", "summary": "设密码abc。b+c=3，|a-c|=7，a+b+c=11。由后两式得a=8；|8-c|=7得c=1或15（舍去），故c=1；b+1=3得b=2。密码为821。", "chars": 80}
+{"item_id": "logic-0027", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。由a+b=5得b=5-a；由a+b+c=11得5+c=11，c=6；由|a-c|=3即|a-6|=3，得a=3或9。a=3时b=2，密码326；a=9时b=-4，舍去。所以密码是326。", "chars": 109}
+{"item_id": "logic-0028", "domain": "logic", "summary": "设第1位a、第2位b、第3位c，由a+b=5、b+c=10、a+b+c=13，前两式相加得a+2b+c=15，减第三式得b=2，故a=3、c=8，密码为328。", "chars": 80}
+{"item_id": "logic-0029", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=3，a+b+c=9，a+b=7。由a+b+c=9且a+b=7得c=2；由b+c=3得b=1；由a+b=7得a=6。密码为612。", "chars": 83}
+{"item_id": "logic-0030", "domain": "logic", "summary": "设三位a,b,c。a+b+c=8，a+b=4，得c=4。|a−c|=3，得a=1或7。a+b=4，a=1时b=3；a=7时b=−3不合。密码为134。", "chars": 75}
+{"item_id": "logic-0031", "domain": "logic", "summary": "设a、b、c为第1、2、3位，b+c=12，a+b+c=13，a+b=9，得a=1，b=8，c=4，密码为184。", "chars": 57}
+{"item_id": "logic-0032", "domain": "logic", "summary": "设第1、2、3位为a、b、c，a+b+c=18，b+c=11，a+b=10，得a=7，b=3，c=8，所以密码是738。", "chars": 60}
+{"item_id": "logic-0033", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=20，b+c=15，得a=5；a+b=13，得b=8；b+c=15，得c=7。密码是587。", "chars": 67}
+{"item_id": "logic-0034", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=19，b+c=12，得a=7；a+b=11，得b=4；b+c=12，得c=8。密码是748。", "chars": 67}
+{"item_id": "logic-0035", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=19，a+b=13，得c=6；b+c=11，得b=5；a+b=13，得a=8。密码是856。", "chars": 67}
+{"item_id": "logic-0036", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=5，a+b=10，a+b+c=13。由a+b=10与总和13得c=3；由b+c=5得b=2；由a+b=10得a=8。密码为823。", "chars": 84}
+{"item_id": "logic-0037", "domain": "logic", "summary": "设第1、2、3位为a、b、c。b+c=4，a+b=10，a+b+c=11。由a+b=10与总和11得c=1，由b+c=4得b=3，由a+b=10得a=7。密码为731。", "chars": 84}
+{"item_id": "logic-0038", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b=14，a+b+c=18，得c=4；b+c=10，得b=6；a+b=14，得a=8。密码是864。", "chars": 67}
+{"item_id": "logic-0039", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b+c=7、b+c=3得a=4；由|a-c|=3得c=1或7，因b+c=3故c=1，b=2，密码为421。", "chars": 71}
+{"item_id": "logic-0040", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。a+b+c=16，a+b=11，得c=5；b+c=8，得b=3；a+b=11，得a=8。密码是835。", "chars": 67}
+{"item_id": "logic-0041", "domain": "logic", "summary": "设第1、2、3位为a、b、c。由a+b+c=15，a+b=7得c=8；由b+c=10得b=2；由a+b=7得a=5。密码为528。", "chars": 65}
+{"item_id": "logic-0042", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=12，b+c=7，得a=5；a+b=8，得b=3；b+c=7，得c=4。密码是534。", "chars": 64}
+{"item_id": "logic-0043", "domain": "logic", "summary": "设第1、2、3位为a、b、c，由a+b=6，b+c=11，a+b+c=12，代入得c=6，b=5，a=1，因此密码是156。", "chars": 62}
+{"item_id": "logic-0044", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。a+b+c=13，a+b=7，得c=6。|a-c|=3，即|a-6|=3，得a=3或9。若a=3，则b=4，密码346；若a=9，则b=-2，舍去。因此密码是346。", "chars": 99}
+{"item_id": "logic-0045", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。a+b+c=10，a+b=7，得c=3；b+c=8，得b=5；a+b=7，得a=2。密码是253。", "chars": 65}
+{"item_id": "logic-0046", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。a+b+c=15，a+b=7，得c=8；|a-c|=3，即|a-8|=3，a=5或11，a为0–9数字，故a=5；a+b=7，得b=2。密码为528。", "chars": 91}
+{"item_id": "logic-0047", "domain": "logic", "summary": "设第1位a、第2位b、第3位c。由a+b=5得b=5-a；由a+b+c=10得5+c=10，c=5；由|a-c|=4得|a-5|=4，a=1或9。a=1时b=4，密码145；a=9时b=-4，舍去。所以密码是145。", "chars": 108}
+{"item_id": "logic-0048", "domain": "logic", "summary": "设a+b=13，b+c=6，b为奇数，b取1、3、5；b=1时a=12不合法，b=3时a=10不合法，b=5时a=8、c=1合法，密码为851。", "chars": 72}
+{"item_id": "logic-0049", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b+c=16，b+c=8，得a=8。|a−c|=2，即|8−c|=2，得c=6或10，因c为0–9，故c=6。b+c=8，得b=2。密码为826。", "chars": 90}
+{"item_id": "logic-0050", "domain": "logic", "summary": "设第1、2、3位为a、b、c。a+b=15，a+b+c=18，得c=3；b+c=10，得b=7；a+b=15，得a=8。密码为873。", "chars": 67}
+{"item_id": "persona-0001", "domain": "persona", "summary": "排除D1、D3、D4、D6，剩D2、D5。D5菜价22，服务费22×10%=2.2→2，总价24≤90；D2菜价68，服务费68×10%=6.8→7，总价75≤90。满足约束且菜价最低为D5。(1)D5 (2)22元 (3)24元", "chars": 115}
+{"item_id": "persona-0002", "domain": "persona", "summary": "排除D4含花生、D3和D6辣、D5总价75>70；剩D1、D2，D1总价20，D2总价24，满足约束且菜价最低为D1。答案：(1)D1 (2)18元 (3)20元。", "chars": 82}
+{"item_id": "persona-0003", "domain": "persona", "summary": "排除含花生、辣及超预算菜品：D4含花生，D2、D5、D6辣，余D1 28元、D3 18元。D3服务费18×10%=1.8，四舍五入2元，总价20元；D1服务费28×10%=2.8，四舍五入3元，总价31元。均不超110元，D3菜价最低。结论：(1)D3；(2)18元；(3)20元。", "chars": 141}
+{"item_id": "persona-0004", "domain": "persona", "summary": "排除D3辣、D4辣、D5含花生、D6辣，剩D1、D2。D1：68元，服务费68×10%=6.8≈7元，总价75元；D2：28元，服务费28×10%=2.8≈3元，总价31元。均不超130元，最低菜价为D2。结论：(1)D2 (2)28元 (3)31元。", "chars": 126}
+{"item_id": "persona-0005", "domain": "persona", "summary": "排除D2辣、D4辣、D6辣；D5含花生；保留D1、D3。D1 18元，服务费1.8≈2元，总价20元；D3 28元，服务费2.8≈3元，总价31元。均不超110元，最低菜价为D1。(1)D1 (2)18元 (3)20元", "chars": 109}
+{"item_id": "persona-0006", "domain": "persona", "summary": "排除D1、D2含花生，D3、D6辣；剩D4 28元、D5 78元。D4服务费28×10%=2.8四舍五入3元，总价31元≤110；D5服务费78×10%=7.8四舍五入8元，总价86元≤110。菜价最低为D4。答案：(1)D4 (2)28元 (3)31元。", "chars": 128}
+{"item_id": "persona-0007", "domain": "persona", "summary": "排除D5辣且含乳制品、D6含花生、D3总价75元、D4总价86元；剩D1总价31元、D2总价24元，均合规，D2菜价最低。结论：选D2，价格22元，含服务费总价24元。", "chars": 84}
+{"item_id": "persona-0008", "domain": "persona", "summary": "排除D1辣、D2含花生、D4辣、D5含花生，剩D3 28元、D6 18元，D6最低。服务费18×10%=1.8≈2元，总价20元。结论：D6，18元，20元。", "chars": 79}
+{"item_id": "persona-0009", "domain": "persona", "summary": "排除D1、D2、D4、D6，剩D3、D5。D3：78元，服务费7.8≈8元，总价86元≤90元。D5：18元，服务费1.8≈2元，总价20元≤90元。满足约束且菜价最低的是D5。(1)D5 (2)18元 (3)20元", "chars": 108}
+{"item_id": "persona-0010", "domain": "persona", "summary": "排除D2辣、D3辣、D4含花生、D5辣、D6含乳制品需核对；硬性约束不含花生、不辣、总价≤110。D1总价86元满足；D6总价24元满足且更低。最低满足为D6：(1)D6 (2)22元 (3)24元。", "chars": 100}
+{"item_id": "persona-0011", "domain": "persona", "summary": "排除D4含花生，D3、D5、D6辣，D5、D6含乳制品，可选D1、D2。菜价最低为D2（28元）。服务费=28×10%=2.8，四舍五入=3元。总价=28+3=31元。结论：(1) D2 (2) 28元 (3) 31元。", "chars": 110}
+{"item_id": "persona-0012", "domain": "persona", "summary": "排除D1、D2、D4、D6，剩D3、D5。D3价18元，服务费1.8≈2元，总价20元；D5价22元，服务费2.2≈2元，总价24元。最低为D3。(1)D3(2)18元(3)20元。", "chars": 91}
+{"item_id": "persona-0013", "domain": "persona", "summary": "排除D2、D4、D5，剩D1、D3、D6。D1为68+7=75元超70元；D3为18+2=20元；D6为22+2=24元。符合约束中菜价最低为D3，18元，含服务费20元。结论：(1)D3(2)18元(3)20元。", "chars": 107}
+{"item_id": "persona-0014", "domain": "persona", "summary": "排除D2、D4、D6，剩D1 22元、D3 68元、D5 18元；服务费2、7、2，总价24、75、20；预算≤70，D1、D5满足，D3不满足；满足约束且菜价最低为D5：(1)D5 (2)18元 (3)20元。", "chars": 106}
+{"item_id": "persona-0015", "domain": "persona", "summary": "排除含花生D1、D5及辣D6，剩D2、D3、D4。D2总价78+8=86元超预算；D3为22+2=24元符合；D4为28+3=31元符合。符合条件中菜价最低为D3，价格22元，含服务费总价24元。(1) D3 (2) 22元 (3) 24元", "chars": 120}
+{"item_id": "persona-0016", "domain": "persona", "summary": "排除D1含花生、D2辣、D3辣、D4辣；D6为28×1.1=30.8≈31元，符合；D5为78×1.1=85.8≈86元，符合。可选D5、D6，最低为D6。结论：(1)D6；(2)28元；(3)31元。", "chars": 101}
+{"item_id": "persona-0017", "domain": "persona", "summary": "排除D1辣、D4辣、D5含花生、D6含花生，剩D2 78元、D3 28元。D3服务费28×10%=2.8≈3元，总价31元；D2服务费78×10%=7.8≈8元，总价86元。最低菜价为D3。结论：(1)D3 (2)28元 (3)31元。", "chars": 118}
+{"item_id": "persona-0018", "domain": "persona", "summary": "排除D1、D5、D6；D2为28元加服务费2.8≈3元，总价31元；D3为22元加服务费2.2≈2元，总价24元；D4为68元加服务费6.8≈7元，总价75元，超预算。满足约束且菜价最低：D3。(1)D3 (2)22元 (3)24元", "chars": 116}
+{"item_id": "persona-0019", "domain": "persona", "summary": "排除含花生D2、D6及辣D5，剩D1、D3、D4；含服务费总价D1 28+3=31元、D3 22+2=24元、D4 68+7=75元；预算≤70元排除D4，剩D1、D3，菜价最低为D3；结论：(1)D3 (2)22元 (3)24元。", "chars": 116}
+{"item_id": "persona-0020", "domain": "persona", "summary": "排除D1-D4后，D5价28元、服务费2.8四舍五入3元、总价31元；D6价68元、服务费6.8四舍五入7元、总价75元。D5低于D6，故选D5：(1)D5(2)28元(3)31元。", "chars": 91}
+{"item_id": "persona-0021", "domain": "persona", "summary": "排除D3、D5、D6辣，D4含花生，D1含乳制品需查预算。候选D1 18元，服务费1.8→2元，总价20元≤110；D2 78元，服务费7.8→8元，总价86元≤110。最低价D1，18元，总价20元。结论：(1) D1 (2) 18元 (3) 20元。", "chars": 127}
+{"item_id": "persona-0022", "domain": "persona", "summary": "排除D2、D6、D3、D4；D3为78元加8元共86元超70，D4为68元加7元共75元超70；D1为22元加2元共24元符合，D5为28元加3元共31元符合；符合中菜价最低为D1，即22元，总价24元。", "chars": 102}
+{"item_id": "persona-0023", "domain": "persona", "summary": "排除D3、D5花生及D4、D6辣，剩D1 28元、D2 18元，D2最低；服务费18×10%=1.8≈2元，总价20元。结论：D2，18元，20元。", "chars": 74}
+{"item_id": "persona-0024", "domain": "persona", "summary": "排除D2、D3、D5辣，D4含花生，D1含乳制品需核对预算。D1：18×1.1=19.8≈20元≤110可选；D6：68×1.1=74.8≈75元≤110可选。最低价可选为D1。(1)D1 (2)18元 (3)20元。", "chars": 109}
+{"item_id": "persona-0025", "domain": "persona", "summary": "排除D1辣、D2辣、D4辣、D5含花生，可选D3、D6。D3总价78+round(7.8)=78+8=86元；D6总价68+round(6.8)=68+7=75元，均≤130元，最低为D6。结论：选D6，68元，75元。", "chars": 110}
+{"item_id": "persona-0026", "domain": "persona", "summary": "排除D2辣、D3含花生、D4辣、D6含花生，剩D1 78元、D5 22元。D5服务费22×10%=2.2，四舍五入2元，总价24元≤90元；D1服务费78×10%=7.8，四舍五入8元，总价86元≤90元。满足约束且菜价最低的是D5。(1)D5(2)22元(3)24元", "chars": 134}
+{"item_id": "persona-0027", "domain": "persona", "summary": "排除D2（68元超预算）、D3辣、D4含花生、D5（86元超预算）；D6总价31元。候选D1总价24元，无花生不辣，符合且最低。结论：选D1，价格22元，总价24元。", "chars": 83}
+{"item_id": "persona-0028", "domain": "persona", "summary": "排除D1、D4、D5；D2总价75元超70，排除。D3为18元，服务费1.8四舍五入2元，总价20元；D6为28元，服务费2.8四舍五入3元，总价31元。最低为D3。(1)D3(2)18元(3)20元。", "chars": 101}
+{"item_id": "persona-0029", "domain": "persona", "summary": "排除D1、D4、D6；D2为28元，服务费2.8≈3元，总价31元；D3为68元，服务费6.8≈7元，总价75元超预算；D5为22元，服务费2.2≈2元，总价24元。满足约束且菜价最低为D5。(1)D5 (2)22元 (3)24元", "chars": 115}
+{"item_id": "persona-0030", "domain": "persona", "summary": "排除D1辣、D2含花生、D4辣且含乳制品、D5辣且含乳制品，剩D3 78元、D6 68元，D6更低；68×10%=6.8，四舍五入为7元，总价68+7=75元，未超110元。结论：(1)D6；(2)68元；(3)75元。", "chars": 110}
+{"item_id": "persona-0031", "domain": "persona", "summary": "排除D1、D3、D4、D6，剩D2（28元）、D5（78元），最低D2。服务费28×10%=2.8，四舍五入3元，总价28+3=31元。答案：(1)D2；(2)28元；(3)31元。", "chars": 91}
+{"item_id": "persona-0032", "domain": "persona", "summary": "排除D1、D2、D3、D5，剩D4 28元、D6 18元。最低D6 18元，服务费18×10%=1.8，四舍五入2元，总价18+2=20元。结论：(1)D6；(2)18元；(3)20元。", "chars": 93}
+{"item_id": "persona-0033", "domain": "persona", "summary": "排除含花生D1、D2，辣D4、D6，剩D3、D5均含乳制品且无过敏约束。D3：22元，服务费2.2≈2元，总价24元；D5：28元，服务费2.8≈3元，总价31元。最低菜价为D3。(1)D3 (2)22元 (3)24元", "chars": 109}
+{"item_id": "persona-0034", "domain": "persona", "summary": "排除D2（花生）、D6（辣）；D1总价86元、D3总价75元均超70元，排除；D4总价24元、D5总价31元满足预算。满足全部硬性约束且菜价最低的是D4，价格22元，含服务费总价24元。", "chars": 93}
+{"item_id": "persona-0035", "domain": "persona", "summary": "排除含花生D2、D3及辣D5、D6，剩D1 78元、D4 68元，最低D4。服务费68×10%=6.8，四舍五入7元；总价68+7=75元。结论：D4，68元，75元。", "chars": 84}
+{"item_id": "persona-0036", "domain": "persona", "summary": "排除D1含花生、D3-D5辣，可选D2 78元、D6 22元；最低菜价D6 22元，服务费22×10%=2.2四舍五入为2元，总价22+2=24元。结论：D6、22元、24元。", "chars": 88}
+{"item_id": "persona-0037", "domain": "persona", "summary": "排除含花生D4，排除辣D1、D2、D6，剩D3、D5。D3价22元，服务费2.2≈2元，总价24元；D5价28元，服务费2.8≈3元，总价31元，均≤130元。最低价菜品为D3。(1)D3 (2)22元 (3)24元", "chars": 108}
+{"item_id": "persona-0038", "domain": "persona", "summary": "排除D1、D4、D3、D6，剩D2、D5。D2价格18元，服务费1.8≈2元，总价20元≤90；D5价格68元，服务费6.8≈7元，总价75元≤90。最低价菜品为D2。(1)D2 (2)18元 (3)20元。", "chars": 104}
+{"item_id": "persona-0039", "domain": "persona", "summary": "排除D1辣、D2辣、D4含花生、D6超预算，可选D3、D5。D5价格18元最低，服务费18×10%=1.8≈2元，总价20元。结论：选D5，18元，总价20元。", "chars": 80}
+{"item_id": "persona-0040", "domain": "persona", "summary": "排除D1、D2、D4、D5，比较D3与D6：D3为68元，服务费6.8≈7元，总价75元≤90；D6为22元，服务费2.2≈2元，总价24元≤90。D6菜价更低且满足全部硬性约束。结论：(1) D6 (2) 22元 (3) 24元。", "chars": 116}
+{"item_id": "persona-0041", "domain": "persona", "summary": "排除D2、D5、D4、D6，剩D1、D3。D1价18元，服务费1.8≈2元，总价20元；D3价28元，服务费2.8≈3元，总价31元，均≤90元。最低价菜品为D1：(1)D1(2)18元(3)20元。", "chars": 100}
+{"item_id": "persona-0042", "domain": "persona", "summary": "排除D2及辣菜D3、D4、D6，剩D1、D5。D1总价22+2=24元，D5总价18+2=20元，均在70元内，D5菜价最低。结论：(1)D5；(2)18元；(3)20元。", "chars": 86}
+{"item_id": "persona-0043", "domain": "persona", "summary": "排除D1、D3、D4、D6，剩D2 28元、D5 68元；最低D2 28元，服务费28×10%=2.8四舍五入3元，总价28+3=31元未超110元。(1)D2(2)28元(3)31元", "chars": 92}
+{"item_id": "persona-0044", "domain": "persona", "summary": "排除D1、D3、D4辣菜及D5含花生菜，余D2 28元、D6 22元。选最低价D6 22元，服务费22×10%=2.2四舍五入为2元，总价22+2=24元。结论：D6，22元，24元。", "chars": 92}
+{"item_id": "persona-0045", "domain": "persona", "summary": "排除含花生D3、辣D4、D5、D6，剩D1、D2。D1：28元，服务费28×10%=2.8≈3元，总价31元，≤110元；D2：68元，服务费68×10%=6.8≈7元，总价75元，≤110元。满足约束且菜价最低为D1。(1)D1(2)28元(3)31元", "chars": 127}
+{"item_id": "persona-0046", "domain": "persona", "summary": "排除含花生D1、D3及辣D2、D5，剩D4、D6。D4服务费78×10%=7.8≈8，总价86≤110；D6服务费68×10%=6.8≈7，总价75≤110。满足约束且菜价最低为D6：(1)D6 (2)68元 (3)75元。", "chars": 112}
+{"item_id": "persona-0047", "domain": "persona", "summary": "排除D1辣、D2辣、D3辣、D4含花生、D6含乳制品；可选D5清蒸鲈鱼68元、D6凉拌黄瓜18元。D6无花生不辣，服务费18×10%=1.8≈2元，总价20元≤110元；D5服务费68×10%=6.8≈7元，总价75元≤110元。最低菜价为D6。(1)D6 (2)18元 (3)20元。", "chars": 143}
+{"item_id": "persona-0048", "domain": "persona", "summary": "排除D1、D4后剩D2、D3、D5、D6。D2为68+7=75元，D3为78+8=86元，均超预算；D5为18+2=20元，D6为28+3=31元，符合预算。符合约束中菜价最低的是D5。答案：(1) D5 (2) 18元 (3) 20元。", "chars": 119}
+{"item_id": "persona-0049", "domain": "persona", "summary": "排除辣菜及超70元菜品：D3为78+8=86元，D6为68+7=75元；符合者为D2（28元）和D5（22元），选D5。D5服务费22×10%=2.2元，四舍五入2元，总价22+2=24元。结论：D5，22元，24元。", "chars": 109}
+{"item_id": "persona-0050", "domain": "persona", "summary": "排除D1、D3含花生，D4、D6辣；剩D2 68元、D5 78元，最低D2。服务费68×10%=6.8，四舍五入7元，总价68+7=75元，未超130元。结论：D2、68元、75元。", "chars": 91}
+{"item_id": "plan-0001", "domain": "planning", "summary": "住宿按C档450元/晚×7晚=3150元；餐补150元/天×7天=1050元；机票C档上限1800元。合计3150+1050+1800=6000元。", "chars": 74}
+{"item_id": "plan-0002", "domain": "planning", "summary": "住宿380×5=1900元；餐补150×5=750元；机票2600元超1800元上限，报销1800元；合计1900+750+1800=4450元。", "chars": 73}
+{"item_id": "plan-0003", "domain": "planning", "summary": "住宿650×7=4550元；餐补150×7=1050元；机票上限3000元，实际3200元，超出200元自理，报销3000元；合计4550+1050+3000=8600元，可报销合计8600元。", "chars": 97}
+{"item_id": "plan-0004", "domain": "planning", "summary": "住宿报销600×7=4200元，餐补150×7=1050元，机票1600元未超2200元上限，合计4200+1050+1600=6850元，可报销合计6850元。", "chars": 81}
+{"item_id": "plan-0005", "domain": "planning", "summary": "住宿6晚，520×6=3120元；餐补150×6=900元；机票1600元未超3000元上限。合计3120+900+1600=5620元，可报销合计5620元。", "chars": 80}
+{"item_id": "plan-0006", "domain": "planning", "summary": "住宿按380×7=2660元报销；餐补150×7=1050元；机票实际3200元，按C档上限报销1800元。合计2660+1050+1800=5510元。", "chars": 77}
+{"item_id": "plan-0007", "domain": "planning", "summary": "住宿按800×5=4000元报销；餐补150×5=750元；机票1200元未超3000元上限，可报1200元。合计4000+750+1200=5950元。", "chars": 77}
+{"item_id": "plan-0008", "domain": "planning", "summary": "住宿按C档450元/晚×5晚=2250元；餐补150元/天×5天=750元；机票C档上限1800元。合计2250+750+1800=4800元。", "chars": 72}
+{"item_id": "plan-0009", "domain": "planning", "summary": "住宿800×7=5600元；餐补150×7=1050元；机票2600元未超3000元上限；合计5600+1050+2600=9250元，可报销合计9250元。", "chars": 79}
+{"item_id": "plan-0010", "domain": "planning", "summary": "住宿780×7=5460元；餐补150×7=1050元；机票3200元超3000元上限，报销3000元。合计5460+1050+3000=9510元，可报销合计9510元。", "chars": 86}
+{"item_id": "plan-0011", "domain": "planning", "summary": "住宿520×7=3640元；餐补150×7=1050元；机票1200元未超2200元上限。合计3640+1050+1200=5890元，可报销合计5890元。", "chars": 79}
+{"item_id": "plan-0012", "domain": "planning", "summary": "住宿报销600×6=3600元；餐补150×6=900元；机票上限2200元，实际2600元，超出400元个人承担，可报2200元；合计3600+900+2200=6700元，最终可报销6700元。", "chars": 99}
+{"item_id": "plan-0013", "domain": "planning", "summary": "兰州C档住宿450元/晚×5晚=2250元；餐补150元/天×5天=750元；机票1600元未超1800元上限。合计2250+750+1600=4600元。", "chars": 78}
+{"item_id": "plan-0014", "domain": "planning", "summary": "住宿7晚，380×7=2660元；餐补150×7=1050元；机票1200元未超3000元上限。合计2660+1050+1200=4910元，可报销合计4910元。", "chars": 82}
+{"item_id": "plan-0015", "domain": "planning", "summary": "住宿520×7=3640元；餐补150×7=1050元；机票上限2200元，实际2600元，超出400元自理，可报2200元。合计3640+1050+2200=6890元，可报销合计6890元。", "chars": 97}
+{"item_id": "plan-0016", "domain": "planning", "summary": "住宿380×5=1900元；餐补150×5=750元；机票1200元未超1800元上限，可报1200元；合计1900+750+1200=3850元。", "chars": 74}
+{"item_id": "plan-0017", "domain": "planning", "summary": "住宿6晚，深圳A档每晚800元内，实际520×6=3120元；餐补150×6=900元；机票A档上限3000元，实际1200元可报。合计3120+900+1200=5220元，可报销合计5220元。", "chars": 99}
+{"item_id": "plan-0018", "domain": "planning", "summary": "兰州C档住宿450×6=2700元，餐补150×6=900元，机票上限1800元，合计2700+900+1800=5400元。", "chars": 63}
+{"item_id": "plan-0019", "domain": "planning", "summary": "住宿6晚，北京A档每晚上限800元，实际520元/晚，520×6=3120元；餐补150×6=900元；机票实际1600元未超3000元上限。合计3120+900+1600=5620元，可报销合计5620元。", "chars": 104}
+{"item_id": "plan-0020", "domain": "planning", "summary": "住宿按B档600元/晚×7晚=4200元；餐补150元/天×7天=1050元；机票实际1600元未超2200元上限，可报1600元。合计4200+1050+1600=6850元，最终可报销6850元。", "chars": 100}
+{"item_id": "plan-0021", "domain": "planning", "summary": "住宿7晚，450×7=3150元；餐补150×7=1050元；机票1600元未超2200元上限。合计3150+1050+1600=5800元，可报销合计5800元。", "chars": 82}
+{"item_id": "plan-0022", "domain": "planning", "summary": "住宿5晚，450×5=2250元；餐补150×5=750元；机票2600元超B档上限2200元，报销2200元。合计2250+750+2200=5200元，可报销合计5200元。", "chars": 89}
+{"item_id": "plan-0023", "domain": "planning", "summary": "住宿380×5=1900元；餐补150×5=750元；机票上限2200元，实际2600元，超出400元自担，报销2200元；合计1900+750+2200=4850元。", "chars": 84}
+{"item_id": "plan-0024", "domain": "planning", "summary": "住宿按450×7=3150元报销；餐补150×7=1050元；机票按上限报1800元。合计3150+1050+1800=6000元，可报销合计6000元。", "chars": 77}
+{"item_id": "plan-0025", "domain": "planning", "summary": "住宿380×5=1900元；餐补150×5=750元；机票2100元超1800元上限，300元自付，报销1800元；合计1900+750+1800=4450元。", "chars": 80}
+{"item_id": "plan-0026", "domain": "planning", "summary": "住宿380×7=2660元；餐补150×7=1050元；机票3200元超A档上限3000元，200元自担，报3000元；合计2660+1050+3000=6710元。", "chars": 83}
+{"item_id": "plan-0027", "domain": "planning", "summary": "住宿5晚，450×5=2250元；餐补150×5=750元；机票2100元未超3000元上限。合计2250+750+2100=5100元，可报销合计5100元。", "chars": 80}
+{"item_id": "plan-0028", "domain": "planning", "summary": "住宿5晚，380×5=1900元；餐补150×5=750元；机票1200元未超2200元上限。合计1900+750+1200=3850元。", "chars": 69}
+{"item_id": "plan-0029", "domain": "planning", "summary": "住宿780×6=4680元；餐补150×6=900元；机票2100元未超3000元上限；合计4680+900+2100=7680元，可报销7680元。", "chars": 75}
+{"item_id": "plan-0030", "domain": "planning", "summary": "住宿650×5=3250元；餐补150×5=750元；机票上限3000元，实际3200元，超出200元自担，可报3000元。合计3250+750+3000=7000元，最终可报销7000元。", "chars": 95}
+{"item_id": "plan-0031", "domain": "planning", "summary": "住宿780×6=4680元；餐补150×6=900元；机票2600元未超3000元上限；合计4680+900+2600=8180元。", "chars": 66}
+{"item_id": "plan-0032", "domain": "planning", "summary": "住宿7晚，380×7=2660元；餐补150×7=1050元；机票3200元超3000元上限，报销3000元。合计2660+1050+3000=6710元，可报销合计6710元。", "chars": 89}
+{"item_id": "plan-0033", "domain": "planning", "summary": "兰州C档住宿450元/晚×6晚=2700元；餐补150元/天×6天=900元；机票2600元超1800元上限，800元自理，报销1800元；合计2700+900+1800=5400元。", "chars": 92}
+{"item_id": "plan-0034", "domain": "planning", "summary": "住宿450×7=3150元；餐补150×7=1050元；机票上限1800元，实际2100元，超出300元个人承担，可报1800元；合计3150+1050+1800=6000元，可报销合计6000元。", "chars": 99}
+{"item_id": "plan-0035", "domain": "planning", "summary": "住宿6晚，450×6=2700元；餐补150×6=900元；机票1200元未超3000元上限。合计2700+900+1200=4800元，可报销合计4800元。", "chars": 80}
+{"item_id": "plan-0036", "domain": "planning", "summary": "住宿520×5=2600元；餐补150×5=750元；机票3200元超2200元上限，1000元自付，报销2200元；合计2600+750+2200=5550元。", "chars": 81}
+{"item_id": "plan-0037", "domain": "planning", "summary": "住宿780×6=4680元；餐补150×6=900元；机票1600元未超3000元上限。合计4680+900+1600=7180元，可报销合计7180元。", "chars": 77}
+{"item_id": "plan-0038", "domain": "planning", "summary": "住宿5晚，380×5=1900元；餐补150×5=750元；机票1600元未超2200元上限。合计1900+750+1600=4250元，可报销4250元。", "chars": 78}
+{"item_id": "plan-0039", "domain": "planning", "summary": "住宿450×7=3150元；餐补150×7=1050元；机票实际3200元，按上限报销1800元。合计3150+1050+1800=6000元，可报销合计6000元。", "chars": 83}
+{"item_id": "plan-0040", "domain": "planning", "summary": "住宿520×6=3120元；餐补150×6=900元；机票1200元未超2200元上限。合计3120+900+1200=5220元，可报销5220元。", "chars": 75}
+{"item_id": "plan-0041", "domain": "planning", "summary": "住宿780×6=4680元；餐补150×6=900元；机票2100元未超3000元上限；合计4680+900+2100=7680元。", "chars": 66}
+{"item_id": "plan-0042", "domain": "planning", "summary": "住宿5晚，380×5=1900元；餐补150×5=750元；机票2100元未超2200元上限。合计1900+750+2100=4750元，可报销合计4750元。", "chars": 80}
+{"item_id": "plan-0043", "domain": "planning", "summary": "住宿6晚，450×6=2700元；餐补150×6=900元；机票2600元超2200元上限，400元自担，报2200元。合计2700+900+2200=5800元。", "chars": 82}
+{"item_id": "plan-0044", "domain": "planning", "summary": "兰州属C档，住宿450×7=3150元；餐补150×7=1050元；机票实际1600元未超1800元上限，可报1600元。合计3150+1050+1600=5800元，可报销合计为5800元。", "chars": 96}
+{"item_id": "plan-0045", "domain": "planning", "summary": "住宿按C档450元/晚×7晚=3150元；餐补150元/天×7天=1050元；机票实际1200元未超1800元上限，按1200元报销。合计3150+1050+1200=5400元，最终可报销5400元。", "chars": 101}
+{"item_id": "plan-0046", "domain": "planning", "summary": "住宿6晚，每晚520元，520×6=3120元；餐补150×6=900元；机票2100元未超3000元上限。合计3120+900+2100=6120元，可报销合计6120元。", "chars": 87}
+{"item_id": "plan-0047", "domain": "planning", "summary": "住宿650×7=4550元；餐补150×7=1050元；机票1600元未超3000元上限。合计4550+1050+1600=7200元，可报销合计7200元。", "chars": 79}
+{"item_id": "plan-0048", "domain": "planning", "summary": "住宿按450×7=3150元，餐补150×7=1050元，机票可报1800元，合计3150+1050+1800=6000元。", "chars": 62}
+{"item_id": "plan-0049", "domain": "planning", "summary": "住宿报销600×7=4200元；餐补150×7=1050元；机票实际2100元未超2200元上限，据实报销。合计4200+1050+2100=7350元，可报销合计为7350元。", "chars": 89}
+{"item_id": "plan-0050", "domain": "planning", "summary": "住宿报销600×7=4200元；餐补150×7=1050元；机票上限2200元，实际2600元，超出400元自担，可报2200元。合计4200+1050+2200=7450元，最终可报销7450元。", "chars": 99}

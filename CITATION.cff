@@ -2,14 +2,14 @@ cff-version: 1.2.0
 message: "If you use this artifact, please cite the paper."
 type: software
 title: "Evaluating Compressed Agent Memory Under Changing Premises"
-abstract: "Artifact for the evaluation-validity paper Evaluating Compressed Agent Memory Under Changing Premises: synthetic benchmark, frozen model outputs, and scripts for the recall/revision dissociation, E17 format and direction analyses, E3d/E4 execution and identity audits, and the GSM8K-derived natural-trace pilot. v1.0.4 fixes the max parser and includes gold tests. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
+abstract: "Artifact for the evaluation-validity paper Evaluating Compressed Agent Memory Under Changing Premises: synthetic benchmark, LP frozen runs with recounted 78/22 split, frozen model outputs, and scripts for the recall/revision dissociation, E17 format and direction analyses, E3d/E4 execution and identity audits, and the held-out max parser audit. v1.0.5 adds LP frozen runs and a recount; v1.0.4 fixed the max parser and added gold tests. Code is MIT-licensed; data and saved outputs are CC BY 4.0."
 authors:
   - family-names: Qian
     given-names: Dongwu
     affiliation: "Independent Researcher"
     email: qiandongwu123@qq.com
 year: 2026
-version: 1.0.4
+version: 1.0.5
 doi: 10.5281/zenodo.25040233
 license: MIT
 repository-code: "https://github.com/Dongwu259/revision-ready-memory"
